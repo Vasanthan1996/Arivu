@@ -1388,6 +1388,164 @@ a.btn-white{color:#081a4a!important}a.btn-line,a.btn-ghost{color:var(--ink)!impo
 }
 @media print{#bot{display:none!important}}
 @media (prefers-reduced-motion:reduce){#bot{translate:0 0;scale:1;opacity:1}}
+
+/* ===== Admission bar + mascots ===== */
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.adm{position:relative;z-index:5;margin-top:34px;padding-bottom:10px}.cx-hero+.adm{margin-top:-20px}
+.adm-in{display:grid;grid-template-columns:118px 1fr 128px;align-items:end;gap:6px}
+.adm-card{position:relative;border-radius:26px;padding:18px 22px 18px;background:linear-gradient(135deg,rgba(10,34,62,.92),rgba(16,22,58,.92));border:1px solid rgba(120,215,255,.22);
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.03) inset,0 0 60px -20px color-mix(in srgb,var(--c) 60%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  display:grid;grid-template-columns:1fr auto;grid-template-areas:"top top" "main act";gap:12px 20px;align-items:center;overflow:visible}
+.adm-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a,0deg),var(--cy),var(--vi),var(--mg),var(--tl),var(--cy));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.75;animation:admspin 6s linear infinite;pointer-events:none}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes admspin{to{--a:360deg}}
+.adm-top{grid-area:top;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.adm-tag{display:inline-flex;align-items:center;gap:8px;font:800 11.5px/1 Poppins,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#062018;background:linear-gradient(90deg,var(--tl),#b6ff6b);padding:7px 12px;border-radius:999px;box-shadow:0 0 24px -4px rgba(39,245,194,.7)}
+.adm-tag i{width:8px;height:8px;border-radius:50%;background:#062018;animation:admping 1.4s ease-out infinite}
+@keyframes admping{0%{box-shadow:0 0 0 0 rgba(6,32,24,.6)}100%{box-shadow:0 0 0 9px rgba(6,32,24,0)}}
+.adm-cd{display:flex;gap:6px}
+.adm-cd>span{display:grid;justify-items:center;min-width:44px;padding:6px 6px 4px;border-radius:10px;background:rgba(53,231,255,.08);border:1px solid var(--line)}
+.adm-cd b{font:800 17px/1 "JetBrains Mono",monospace;color:#fff;display:block}
+.adm-cd b.tick{animation:tick .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tick{0%{transform:translateY(-6px);opacity:.2}100%{transform:none;opacity:1}}
+.adm-cd small{font-size:9.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:3px}
+.adm-main{grid-area:main;display:flex;align-items:center;gap:22px;min-width:0;flex-wrap:wrap}
+.adm-date{display:grid;padding-right:22px;border-right:1px solid var(--line)}
+.adm-date small{font:800 11px/1 Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--tl)}
+.adm-date b{font:800 32px/1.1 Poppins,sans-serif;color:#fff;letter-spacing:-.02em;text-shadow:0 0 30px rgba(53,231,255,.45)}
+.adm-si{font-weight:800;font-size:13px;color:#ffd36b}
+.adm-what{display:grid;gap:6px;min-width:0;font-size:13.5px;color:var(--muted)}
+.adm-what>span{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.adm-what .i{width:15px;height:15px}
+.adm-chip{justify-self:start;display:inline-flex;align-items:center;gap:8px;font:800 15px/1 Poppins,sans-serif;color:#fff;background:color-mix(in srgb,var(--c) 26%,transparent);border:1px solid color-mix(in srgb,var(--c) 70%,transparent);padding:8px 13px;border-radius:12px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.adm-chip:hover{transform:translateY(-2px);box-shadow:0 10px 24px -10px var(--c)}.adm-chip .i{width:16px;height:16px}
+.adm-act{grid-area:act;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.adm-act .btn .i{width:16px;height:16px}
+.adm-dd{position:relative}
+.adm-dd .car{display:inline-block;transition:transform .25s}.adm-dd [aria-expanded="true"] .car{transform:rotate(180deg)}
+.adm-list{position:absolute;right:0;top:calc(100% + 10px);z-index:30;width:300px;padding:8px;border-radius:18px;background:#081a33;border:1px solid rgba(120,215,255,.25);box-shadow:0 30px 60px -20px #000;transform-origin:top right;animation:ddin .28s cubic-bezier(.2,1.4,.4,1)}
+@keyframes ddin{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+.adm-list button{display:grid;grid-template-columns:52px 1fr 18px;gap:10px;align-items:center;width:100%;padding:9px;border-radius:12px;text-align:left;color:var(--fg);background:none;border:0;cursor:pointer;font:inherit}
+.adm-list button:hover,.adm-list button:focus-visible{background:rgba(53,231,255,.1)}
+.al-d{display:grid;justify-items:center;padding:5px 0;border-radius:10px;background:rgba(39,245,194,.1);font-size:11px;font-weight:800;color:var(--tl);text-transform:uppercase}
+.al-d b{font:800 19px/1 Poppins,sans-serif;color:#fff}
+.al-c b{display:block;font-size:14px;color:#fff}.al-c small{font-size:12px;color:var(--muted)}
+.al-go{color:var(--cy);transition:transform .2s}.adm-list button:hover .al-go{transform:translateX(3px)}
+
+/* mascots */
+.masc{position:relative;display:block;padding:0;margin:0;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transform:translateY(40px) scale(.6);opacity:0;transition:transform .9s cubic-bezier(.2,1.6,.4,1),opacity .5s}
+.adm.on .masc{transform:none;opacity:1}.adm.on .masc.ele{transition-delay:.18s}
+.masc:focus-visible{outline:2px solid var(--cy);outline-offset:4px;border-radius:20px}
+.masc .m-svg{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 14px 22px rgba(0,0,0,.55)) drop-shadow(0 0 24px rgba(53,231,255,.18))}
+.masc.owl .m-svg{filter:drop-shadow(0 14px 22px rgba(0,0,0,.55)) drop-shadow(0 0 26px rgba(39,245,194,.3))}
+.masc.ele .m-svg{filter:drop-shadow(0 14px 22px rgba(0,0,0,.55)) drop-shadow(0 0 26px rgba(157,123,255,.35))}
+.m-sh{fill:#000;opacity:.4;transform-box:fill-box;transform-origin:center;animation:msh 3.2s ease-in-out infinite}
+.m-body{transform-box:view-box;transform-origin:50% 95%;animation:mbob 3.2s ease-in-out infinite;transition:rotate .4s}
+.masc .m-body{rotate:var(--lean,0deg)}
+.masc.ele .m-body,.masc.ele .m-sh{animation-delay:-1.6s}
+@keyframes mbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes msh{0%,100%{transform:scaleX(1);opacity:.4}50%{transform:scaleX(.82);opacity:.25}}
+.m-eye{transform-box:fill-box;transform-origin:center;animation:mblink 5.2s infinite}
+.masc.ele .m-eye{animation-delay:-2.4s;animation-duration:6.1s}
+@keyframes mblink{0%,45%,51%,100%{transform:scaleY(1)}48%{transform:scaleY(.08)}}
+.m-pup{transition:transform .18s ease-out}
+.m-wl,.m-wr{transform-box:fill-box}.m-wl{transform-origin:90% 10%}.m-wr{transform-origin:10% 10%}
+.m-tas{transform-box:view-box;transform-origin:60px 18px;animation:mtas 2.6s ease-in-out infinite}
+@keyframes mtas{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+.m-page{transform-box:view-box;transform-origin:60px 115px;animation:mpage 4.6s ease-in-out infinite}
+@keyframes mpage{0%,60%{transform:scaleX(1)}75%,100%{transform:scaleX(-1)}}
+.m-el,.m-er{transform-box:fill-box}.m-el{transform-origin:95% 30%;animation:mearl 3.6s ease-in-out infinite}.m-er{transform-origin:5% 30%;animation:mearr 3.6s ease-in-out infinite}
+@keyframes mearl{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(-10deg)}92%{transform:rotate(4deg)}}
+@keyframes mearr{0%,80%,100%{transform:rotate(0)}86%{transform:rotate(10deg)}92%{transform:rotate(-4deg)}}
+.m-tr{transform-box:view-box;transform-origin:70px 78px;animation:mtype 1.1s ease-in-out infinite}
+@keyframes mtype{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}50%{transform:rotate(2deg)}75%{transform:rotate(-2deg)}}
+.m-mic,.m-logo{animation:mglow 1.8s ease-in-out infinite}
+@keyframes mglow{0%,100%{opacity:.6}50%{opacity:1;filter:drop-shadow(0 0 4px #35e7ff)}}
+.m-code text{font:800 10px "JetBrains Mono",monospace;fill:var(--cy);opacity:0;animation:mcode 3.6s ease-out infinite}
+.m-code text:nth-child(2){fill:var(--mg);animation-delay:1.2s}.m-code text:nth-child(3){fill:var(--tl);animation-delay:2.4s}
+@keyframes mcode{0%{opacity:0;transform:translateY(8px)}20%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+/* hover & tap */
+.masc:hover .m-wl{animation:wave .7s ease-in-out 2}.masc:hover .m-wr{animation:waver .7s ease-in-out 2}
+@keyframes wave{50%{transform:rotate(28deg)}}@keyframes waver{50%{transform:rotate(-28deg)}}
+.masc.ele:hover .m-tr{animation:trunk 1s ease-in-out}.masc.ele:hover .m-el,.masc.ele:hover .m-er{animation-duration:.6s}
+@keyframes trunk{40%{transform:rotate(-26deg)}70%{transform:rotate(-20deg)}}
+.masc.hop{animation:hop .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes hop{0%{translate:0 0}35%{translate:0 -22px;scale:1.06 .95}60%{translate:0 0;scale:.94 1.06}100%{scale:1}}
+.m-name{position:absolute;left:50%;bottom:-4px;translate:-50% 0;font:800 10.5px/1 Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:3px 8px;border-radius:999px;background:rgba(8,26,51,.8);border:1px solid var(--line);opacity:0;transition:opacity .3s}
+.masc:hover .m-name,.masc:focus-visible .m-name{opacity:1}
+.mbub{position:absolute;bottom:calc(100% - 4px);left:50%;width:max-content;max-width:210px;padding:10px 13px;border-radius:16px;font:700 13px/1.35 Mulish,sans-serif;color:#081a33;background:#fff;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);
+  opacity:0;transform:translate(-50%,8px) scale(.85);transform-origin:bottom center;transition:opacity .25s,transform .35s cubic-bezier(.2,1.6,.4,1);pointer-events:none;text-align:left;z-index:3}
+.mbub::after{content:"";position:absolute;top:100%;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:#fff}
+.masc.owl .mbub{left:20%}.masc.owl .mbub::after{left:60%}.masc.ele .mbub{left:80%}.masc.ele .mbub::after{left:40%}
+.masc.talk .mbub{opacity:1;transform:translate(-50%,0) scale(1)}
+@media (max-width:900px){
+  .adm{margin-top:20px}
+  .adm-in{grid-template-columns:1fr;position:relative;padding-top:70px}
+  .masc{position:absolute;top:0;width:86px;z-index:2}.masc.owl{left:6px}.masc.ele{right:4px;width:96px}
+  .masc.owl .mbub{left:30%}.masc.ele .mbub{left:70%}
+  .adm-card{grid-template-columns:1fr;grid-template-areas:"top" "main" "act";padding:18px 16px}
+  .adm-act{justify-content:stretch}.adm-act>*{flex:1 1 auto}.adm-act .btn{width:100%;justify-content:center}
+  .adm-list{left:0;right:auto;width:min(320px,calc(100vw - 64px))}
+}
+@media (max-width:520px){.adm-date{border:0;padding:0}.adm-main{gap:12px}.adm-cd>span{min-width:38px}.adm-date b{font-size:28px}}
+
+/* ===== Tools covered ===== */
+.toolsx{margin-top:38px;padding:26px;border-radius:26px;background:radial-gradient(120% 120% at 0% 0%,rgba(39,245,194,.16),transparent 55%),linear-gradient(160deg,#06302a,#071c2e 70%);border:1px solid rgba(39,245,194,.22);box-shadow:var(--sh)}
+.toolsx-h{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}.toolsx-h>.eyebrow{flex-basis:100%;margin:0!important}.toolsx-h .ch2{margin:0;flex:1}
+.toolsx-n{display:flex;align-items:baseline;gap:6px;color:var(--muted);font-weight:800}.toolsx-n b{font:800 30px/1 Poppins,sans-serif;color:var(--tl)}
+.tlg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tl{display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;background:#fff;color:#0b1a33;box-shadow:0 10px 24px -14px rgba(0,0,0,.7);
+  opacity:0;transform:translateY(14px) scale(.94);transition:transform .5s cubic-bezier(.2,1.5,.4,1),opacity .4s,box-shadow .25s;transition-delay:calc(var(--i)*35ms)}
+.toolsx.on .tl{opacity:1;transform:none}
+.tl:hover{transform:translateY(-4px) rotate(-1deg)!important;box-shadow:0 18px 30px -14px hsl(var(--h) 80% 50% / .7);transition-delay:0s}
+.tl-m{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;font:800 13px/1 Poppins,sans-serif;color:#fff;background:linear-gradient(135deg,hsl(var(--h) 75% 52%),hsl(calc(var(--h) + 40) 75% 42%))}
+.tl b{font-size:13.5px;line-height:1.25;font-weight:800}
+
+/* ===== Get placed: company wall ===== */
+.getp{display:flex;align-items:center;gap:16px;margin:44px 0 18px}.getp .eyebrow{margin:0!important}.getp .ch2{margin:2px 0 0}
+.getp-n{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;font:800 24px/1 Poppins,sans-serif;color:#062018;background:linear-gradient(135deg,var(--tl),var(--cy));box-shadow:0 0 30px -6px var(--tl)}.getp-n .i{width:26px;height:26px}
+.homewall .getp{margin-top:0}
+.cw{display:grid;gap:14px;padding:22px 0;border-radius:26px;background:linear-gradient(160deg,rgba(39,245,194,.08),rgba(157,123,255,.08));border:1px solid var(--line);overflow:hidden;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.cw-row{overflow:hidden}
+.cw-t{display:flex;gap:14px;width:max-content;animation:cwmove var(--s) linear infinite}
+.cw-t.rev{animation-direction:reverse}
+.cw:hover .cw-t{animation-play-state:paused}
+@keyframes cwmove{to{transform:translateX(-50%)}}
+.co{flex:none;display:inline-flex;align-items:center;gap:10px;padding:12px 18px 12px 12px;border-radius:14px;background:#fff;color:#0b1a33;font:800 15px/1 Poppins,sans-serif;box-shadow:0 8px 20px -12px rgba(0,0,0,.8);white-space:nowrap}
+.co i{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;font-style:normal;font-size:11.5px;color:#fff;background:hsl(var(--h) 60% 45%)}
+
+/* ===== Demand & salary ===== */
+.dmx{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}
+.dm-card{padding:20px;border-radius:22px;background:var(--card);border:1px solid var(--line);box-shadow:var(--sh);min-width:0}
+.dm-h{display:flex;gap:12px;align-items:center;margin-bottom:14px}.dm-h b{display:block;color:#fff;font:800 16px/1.2 Poppins,sans-serif}.dm-h small{color:var(--muted);font-size:12.5px}
+.dm-ic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:rgba(39,245,194,.12);color:var(--tl)}.dm-ic .i{width:20px;height:20px}
+.sal{width:100%;height:auto;display:block;overflow:visible}
+.sal-g{stroke:rgba(120,215,255,.1);stroke-dasharray:3 5}
+.sal-l{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 6px rgba(39,245,194,.8))}
+.sal-a{opacity:0;transition:opacity 1s .9s}
+.dmx.on .sal-l{animation:draw 1.6s cubic-bezier(.6,0,.2,1) forwards}.dmx.on .sal-a{opacity:1}
+@keyframes draw{to{stroke-dashoffset:0}}
+.sal-p{opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s cubic-bezier(.2,1.6,.4,1);transition-delay:calc(.5s + var(--i)*.45s)}
+.dmx.on .sal-p{opacity:1;transform:none}
+.sal-p circle{fill:#071c2e;stroke:var(--tl);stroke-width:3}.sal-v{stroke:rgba(39,245,194,.35);stroke-dasharray:2 4}
+.sal-n{font:800 14px Poppins,sans-serif;fill:#fff}.sal-t{font:700 11px Mulish,sans-serif;fill:var(--muted)}
+.dm-co{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.dm-co span{display:grid;justify-items:center;gap:6px;padding:10px 4px;border-radius:12px;background:#fff;color:#0b1a33;font-size:11.5px;font-weight:800;text-align:center;line-height:1.15;
+  opacity:0;transform:scale(.8);transition:transform .45s cubic-bezier(.2,1.6,.4,1),opacity .3s;transition-delay:calc(.2s + var(--i)*70ms)}
+.dmx.on .dm-co span{opacity:1;transform:none}
+.dm-co i{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;font-style:normal;font-size:10.5px;color:#fff;background:hsl(var(--h) 60% 45%)}
+.dm-lad{display:grid;gap:14px}
+.dl>div{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--muted);margin-bottom:6px}.dl b{color:#fff;font-family:Poppins,sans-serif}
+.dl>i{display:block;height:10px;border-radius:99px;background:rgba(120,215,255,.1);overflow:hidden}
+.dl em{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--cy),var(--tl));box-shadow:0 0 14px rgba(39,245,194,.7);transition:width 1.2s cubic-bezier(.3,1.2,.4,1);transition-delay:calc(.3s + var(--i)*.25s)}
+.dmx.on .dl em{width:var(--w)}
+.dm-roles{display:flex;gap:8px;margin:16px 0 0;font-size:13px;color:var(--muted);line-height:1.45}.dm-roles .i{flex:none;width:16px;height:16px;color:var(--tl);margin-top:2px}
+.srcs a{color:var(--cy)}
+@media (max-width:980px){.dmx{grid-template-columns:1fr 1fr}.dmx .dm-card:first-child{grid-column:1/-1}}
+@media (max-width:640px){.dmx{grid-template-columns:1fr}.toolsx{padding:18px}.tlg{grid-template-columns:repeat(2,1fr);gap:8px}.tl{padding:9px;gap:8px}.tl-m{width:30px;height:30px;font-size:11px}.tl b{font-size:12.5px}.co{font-size:13.5px;padding:10px 14px 10px 10px}}
+@media (prefers-reduced-motion:reduce){.masc,.tl,.dm-co span,.sal-p{transition:none;opacity:1;transform:none}.m-body,.m-sh,.m-eye,.m-tas,.m-page,.m-el,.m-er,.m-tr,.m-code text,.cw-t,.adm-card::before{animation:none}.sal-l{stroke-dashoffset:0}.m-code{display:none}}
+@media print{.adm,.cw,.homewall{display:none}}
 </style>
 </head>
 <body>
@@ -3677,7 +3835,7 @@ card=function(c){
 pageCourse=function(){
   const c=course(state.courseId),t=TRACKS[c.track],tr=c.trainer&&TRAINERS[c.trainer],bs=batches(c),nb=bs[0],lang=c.track==="lang",sal=["ds","da"].includes(c.track)||c.id==="aie";
   if(state.ctabFor!==c.id){state.ctabFor=c.id;state.ctab="ov"}
-  const tabs=[["ov","Overview","spark"],["cur",lang?"Course plan":"Syllabus","layers"],["proj","Projects","rocket"],["cert","Certificate","award"],["bat","Batches","calendar"],["faq","FAQ","chat"]];
+  const tabs=[["ov","Overview","spark"],["cur",lang?"Course plan":"Syllabus","layers"],["proj","Projects","rocket"],["cert","Certificate","award"],["bat","Batches","calendar"],["faq","FAQ","chat"]];if(!lang)tabs.splice(4,0,["car","Careers","briefcase"]);
   const gauge=(v,max,big,lab)=>`<div class="gz" style="--p:${Math.min(100,Math.round(v/max*100))}"><div class="gz-r"><b>${big}</b></div><span>${lab}</span></div>`;
   let acc=0;const wk=c.modules.map(m=>{const a=acc/c.hours*c.weeks;acc+=m[1];const b=acc/c.hours*c.weeks;const s=Math.floor(a)+1,e=Math.max(s,Math.ceil(b-.001));return s===e?`Week ${s}`:`Weeks ${s}–${e}`});
   const maxH=Math.max(...c.modules.map(m=>m[1]));
@@ -3701,11 +3859,10 @@ pageCourse=function(){
       <ol class="outs">${c.gain.map((g,i)=>`<li><span>${String(i+1).padStart(2,"0")}</span>${esc(g)}</li>`).join("")}</ol></div>
       <div class="cside"><div class="box"><h3>${I("users")} Who this is for</h3><ul class="incl">${c.who.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></div>
         <div class="box"><h3>${I("target")} Before you join</h3><p>${esc(c.pre)}</p><h3 style="margin-top:16px">${I("briefcase")} ${lang?"Helps you with":"Roles this leads to"}</h3><p class="roles">${t.out}</p></div></div></div>
-    <span class="eyebrow">${lang?"Skills":"Toolkit"}</span><h2 class="ch2">${lang?"What you'll practise":"Tools and technologies"}</h2>
-    <div class="toolcloud">${c.tools.map((x,i)=>`<span style="--d:${(i%7)*.4}s">${esc(x)}</span>`).join("")}</div>
+    ${toolsGrid(c)}
     <span class="eyebrow">Included</span><h2 class="ch2">Every seat comes with</h2>
     <div class="incl6">${FEATURES.slice(0,6).map(([ic,h])=>`<div>${I(ic)}<b>${h}</b></div>`).join("")}</div>
-    ${sal?`<div class="tile" style="margin-top:34px"><h3>Salary outlook in India</h3>${salarySVG()}<div class="src">Sources: Futurense and AnalytixLabs, 2026. Pay varies by city and company.</div></div>`:""}`)}
+    `)}
   ${P("cur",`
     <div class="curhead"><div><span class="eyebrow">${lang?"Course plan":"Learning path"}</span><h2 class="ch2">${c.modules.length} modules · ${c.hours} live hours · ${dur(c)}</h2></div><button class="btn btn-line btn-sm" data-act="expand">Expand all</button></div>
     <div class="pathbar" role="group" aria-label="Jump to a module">${c.modules.map((m,i)=>`<button data-mod="${i}" style="flex:${m[1]}" title="${esc(m[0])} · ${m[1]} hrs"><b>${i+1}</b><span class="sr">${esc(m[0])}</span></button>`).join("")}</div>
@@ -3726,6 +3883,7 @@ pageCourse=function(){
       <div class="tk-body"><small>${b.kind} batch</small><h3>${sched(c,b.kind)}</h3><p>${I("pin")} Puducherry · Villupuram &nbsp; ${I("monitor")} Live online</p></div>
       <button class="btn btn-flame btn-sm" data-enq="${c.id}">Reserve a seat</button></div>`}).join("")}</div>
     <p class="srcs">New batches start every month. Weekday batches have morning and evening slots.${CONFIG.phone?` Call ${esc(CONFIG.phone)} for exact timings.`:""}</p>`)}
+  ${lang?"":P("car",careersHTML(c))}
   ${P("faq",`<span class="eyebrow">FAQ</span><h2 class="ch2">Questions about this program</h2>${faqHTML(courseFAQ(c))}`)}
   </div>
   <section class="block soft"><div class="wrap">
@@ -3848,7 +4006,7 @@ render();
     TIPS.forEach(([sel,key,text])=>{const el=document.querySelector(sel);if(el){el._tip=[key,text];io.observe(el)}});
   }
   const ROUTE={programs:"Search by tool or job role. I can also suggest a program.",trainers:"Meet the people who will teach you.",placements:"Here's how we get you hired.",about:"A little about us.",contact:"We reply within one working day.",signin:"Students, faculty and admin all log in here.",verify:"Type the certificate number to check it.",portal:"Welcome back! Your classes and progress are here."};
-  const CTAB={ov:"Here's what you'll be able to do after this program.",cur:"Tap a numbered block to jump to that module.",proj:"These go straight into your portfolio.",cert:"Tap the certificate to see it full size.",bat:"Pick a batch and reserve your seat.",faq:"Anything else? Tap me and call us."};
+  const CTAB={ov:"Here's what you'll be able to do after this program.",cur:"Tap a numbered block to jump to that module.",proj:"These go straight into your portfolio.",cert:"Tap the certificate to see it full size.",bat:"Pick a batch and reserve your seat.",car:"Real salary figures, with the source linked.",faq:"Anything else? Tap me and call us."};
   let lastRoute=null;
   function context(){
     watch();const key=state.route+(state.route==="course"?state.courseId:"");if(key===lastRoute)return;const first=lastRoute===null;lastRoute=key;routeAt=Date.now();atEnd=false;
@@ -3898,6 +4056,212 @@ render();
   /* render hook + greeting */
   const prev=afterRender;afterRender=function(){prev();context()};context();
   setTimeout(()=>{bot.classList.add("in");setTimeout(()=>{mood("wave",1800);speak("Vanakkam! I'm Arivu Bot, your guide. Tap me anytime.",{force:true})},RM?0:900)},600);
+})();
+
+/* ===== Admission bar with two animated mascots (Nila the owl, Kutti the elephant),
+   Tools covered grid, Get placed company wall, Demand & salary cards ===== */
+/* Data lives inside functions: this file is concatenated after v13.js, whose first render() runs before
+   these lines execute, so only hoisted function declarations are safe to use from pageCourse. */
+function demandFor(c){
+  const FUT="Futurense, 2026",IITK="E&ICT Academy, IIT Kanpur, 2026";
+  const D={
+    genai:{role:"AI / GenAI Engineer",lo:[5,8],avg:[11,11],hi:[25,50],src:[IITK,"https://eicta.iitk.ac.in/knowledge-hub/artificial-intelligence/ai-engineer-salary-india-2026"],avgNote:"average (Glassdoor)"},
+    ds:{role:"Data Scientist",lo:[6,9],avg:[11,12],hi:[20,35],src:[FUT,"https://futurense.com/blog/data-scientist-salary-in-india"]},
+    ops:{role:"MLOps Engineer",lo:[6,10],avg:[12,16],hi:[20,35],src:[FUT,"https://futurense.com/blog/mlops-engineer-salary-in-india"]},
+    devops:{role:"DevOps Engineer",lo:[3.5,9],avg:[8,10],hi:[18,35],src:["Codegnan, 2026","https://codegnan.com/blogs/devops-engineer-salary/"],hiLab:"Senior · 6–10 yrs"},
+    aws:{role:"Cloud / DevOps Engineer",lo:[3.5,9],avg:[8,10],hi:[18,35],src:["Codegnan, 2026 (cloud roles pay in a similar band to DevOps)","https://codegnan.com/blogs/devops-engineer-salary/"],hiLab:"Senior · 6–10 yrs"},
+    da:{role:"Data Analyst",lo:[3.5,5],avg:[6.5,7],hi:[12,20],src:[FUT,"https://futurense.com/blog/data-analytics-salary-in-india"]},
+    de:{role:"Data Engineer",lo:[4,7],avg:[11.6,12.9],hi:[21,23.2],src:["DataVidhya, citing AmbitionBox, 2026","https://datavidhya.com/blog/data-engineer-salary/"]},
+    scm:{role:"Supply Chain Analyst",lo:[3,6],avg:null,hi:[12,20],src:[IITK,"https://eicta.iitk.ac.in/knowledge-hub/supply-chain/supply-chain-management-salary-india-2026"]},
+    dm:{role:"Digital Marketer",lo:[2.5,2.8],avg:[3.3,3.7],hi:[9.3,10.3],src:["Kraftshala, 2026","https://www.kraftshala.com/blog/digital-marketing-salary-in-india/"],loLab:"Executive · fresher",hiLab:"Manager · 6–9 yrs"}
+  };
+  if(c.track==="lang")return null;
+  const d=D[c.id]||D[c.track];if(!d)return null;
+  if(c.id==="mle")return{...D.ds,role:"Data Scientist / ML Engineer"};
+  return d;
+}
+function companiesFor(track){
+  const IT=["TCS","Infosys","Wipro","HCLTech","Accenture","Cognizant","Capgemini","Tech Mahindra","LTIMindtree","IBM","Oracle","Zoho","Freshworks"];
+  const BIG4=["Deloitte","EY","PwC","KPMG"],PROD=["Amazon","Microsoft","Google","Walmart Global Tech","Flipkart","Swiggy","PayPal"],
+    AN=["Fractal","Mu Sigma","Tiger Analytics","LatentView","Tredence"],BFSI=["Goldman Sachs","JPMorgan Chase","American Express","HDFC Bank","ICICI Bank"];
+  const L={
+    genai:[...PROD,...IT.slice(0,8),"Fractal","Tiger Analytics",...BIG4.slice(0,2)],
+    ds:[...AN,...PROD.slice(0,5),...BFSI.slice(0,3),...IT.slice(0,6),...BIG4.slice(0,2)],
+    ops:[...PROD.slice(0,5),...IT,"Fractal","Tiger Analytics"],
+    da:[...BIG4,...AN.slice(0,4),...BFSI,...IT.slice(0,6),"Amazon","Flipkart"],
+    de:[...PROD.slice(0,5),...IT.slice(0,8),"Tiger Analytics","LatentView",...BIG4.slice(0,2)],
+    scm:["Amazon","Flipkart","DHL","Maersk","Blue Dart","Delhivery","Hyundai","Ashok Leyland","TVS Motor","Hindustan Unilever","ITC","Asian Paints","Reliance Retail","Tata Steel","Saint-Gobain","Accenture","Deloitte","Cognizant"],
+    dm:["Zoho","Freshworks","Dentsu","GroupM","Ogilvy","Swiggy","Zomato","Nykaa","Myntra","Amazon","Flipkart","Accenture Song","WPP","Publicis","Infosys","TCS","Wipro","Reliance Retail"]
+  };
+  return L[track]||L.ds;
+}
+function mono(n){const w=n.replace(/[^A-Za-z0-9 ]/g," ").split(/\s+/).filter(Boolean);return(w.length>1?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase()}
+function hueOf(n){let h=0;for(const ch of n)h=(h*31+ch.charCodeAt(0))%360;return h}
+
+/* ---------- Tools covered ---------- */
+function toolsGrid(c){
+  const lang=c.track==="lang";
+  return`<div class="toolsx anim-on"><div class="toolsx-h"><span class="eyebrow">${lang?"Skills":"Tools covered"}</span><h2 class="ch2">${lang?"What you'll practise":"Tools you'll work with"}</h2><span class="toolsx-n"><b>${c.tools.length}</b>${lang?"skills":"tools"}</span></div>
+    <div class="tlg">${c.tools.map((x,i)=>`<div class="tl" style="--h:${hueOf(x)};--i:${i}"><span class="tl-m">${esc(mono(x))}</span><b>${esc(x)}</b></div>`).join("")}</div></div>`;
+}
+
+/* ---------- Company wall: three rows, alternating directions ---------- */
+function companyWall(list,label){
+  const rows=[0,1,2].map(r=>list.filter((_,i)=>i%3===r));
+  const tile=n=>`<span class="co" style="--h:${hueOf(n)}"><i>${esc(mono(n))}</i>${esc(n)}</span>`;
+  return`<div class="cw" role="group" aria-label="${esc(label)}"><ul class="sr-only">${list.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>${rows.map((r,i)=>{const set=[...r,...r,...r].map(tile).join("");return`<div class="cw-row" aria-hidden="true"><div class="cw-t ${i%2?"rev":""}" style="--s:${34+i*8}s">${set}${set}</div></div>`}).join("")}</div>`;
+}
+
+/* ---------- Demand & salary ---------- */
+function _mid(a){return a?(a[0]+a[1])/2:null}
+function _rng(a){return a?(a[0]===a[1]?`₹${a[0]}L`:`₹${a[0]}–${a[1]}L`):""}
+function salaryCurve(d){
+  const v=[_mid(d.lo),d.avg?_mid(d.avg):(_mid(d.lo)+_mid(d.hi))/2,_mid(d.hi)],mx=v[2]*1.08,X=[34,160,286],Y=v.map(x=>150-x/mx*112);
+  const line=`M${X[0]},${Y[0]} C${X[0]+60},${Y[0]} ${X[1]-62},${Y[1]} ${X[1]},${Y[1]} S${X[2]-56},${Y[2]} ${X[2]},${Y[2]}`;
+  const labs=[[_rng(d.lo),d.loLab||"Fresher"],[d.avg?_rng(d.avg):"",d.avg?(d.avgNote||"Average"):"Mid-career"],[_rng(d.hi),d.hiLab||"Senior"]];
+  return`<svg class="sal" viewBox="0 0 320 178" role="img" aria-label="Salary for ${esc(d.role)}: fresher ${labs[0][0]}, ${d.avg?"average "+labs[1][0]+", ":""}senior ${labs[2][0]} per year">
+    <defs><linearGradient id="salF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27f5c2" stop-opacity=".55"/><stop offset="1" stop-color="#27f5c2" stop-opacity="0"/></linearGradient>
+      <linearGradient id="salS" x1="0" x2="1"><stop offset="0" stop-color="#35e7ff"/><stop offset="1" stop-color="#27f5c2"/></linearGradient></defs>
+    ${[40,75,110,145].map(y=>`<line x1="20" x2="300" y1="${y}" y2="${y}" class="sal-g"/>`).join("")}
+    <path class="sal-a" d="${line} L${X[2]},152 L${X[0]},152Z" fill="url(#salF)"/>
+    <path class="sal-l" d="${line}" stroke="url(#salS)" pathLength="1"/>
+    ${X.map((x,i)=>`<g class="sal-p" style="--i:${i}"><line x1="${x}" x2="${x}" y1="${Y[i]+8}" y2="152" class="sal-v"/><circle cx="${x}" cy="${Y[i]}" r="6"/>${labs[i][0]?`<text x="${x}" y="${Y[i]-14}" text-anchor="middle" class="sal-n">${labs[i][0]}</text>`:""}<text x="${x}" y="170" text-anchor="middle" class="sal-t">${esc(labs[i][1].split(" · ")[0].replace(" (Glassdoor)",""))}</text></g>`).join("")}
+  </svg>`;
+}
+function careersHTML(c){
+  const d=demandFor(c);if(!d)return"";
+  const co=companiesFor(c.track),t=TRACKS[c.track];
+  const lad=[[d.loLab||"Fresher · 0–2 yrs",d.lo],[d.avg?(d.avgNote?"Average pay":"Average · mid-level"):"",d.avg],[d.hiLab||"Senior",d.hi]].filter(r=>r[1]);
+  const mx=d.hi[1];
+  return`<span class="eyebrow">Demand &amp; salary</span><h2 class="ch2">What a ${esc(d.role)} earns in India</h2>
+  <div class="dmx anim-on">
+    <div class="dm-card"><div class="dm-h"><span class="dm-ic">${I("chart")}</span><div><b>Annual salary</b><small>${esc(d.role)} · ₹ lakh per year</small></div></div>${salaryCurve(d)}</div>
+    <div class="dm-card"><div class="dm-h"><span class="dm-ic">${I("building")}</span><div><b>Hiring companies</b><small>Examples in India</small></div></div>
+      <div class="dm-co">${co.slice(0,9).map((n,i)=>`<span style="--h:${hueOf(n)};--i:${i}"><i>${esc(mono(n))}</i>${esc(n)}</span>`).join("")}</div></div>
+    <div class="dm-card"><div class="dm-h"><span class="dm-ic">${I("level")}</span><div><b>Career ladder</b><small>Pay grows with experience</small></div></div>
+      <div class="dm-lad">${lad.map((r,i)=>`<div class="dl" style="--w:${Math.max(14,Math.round(r[1][1]/mx*100))}%;--i:${i}"><div><span>${esc(r[0])}</span><b>${_rng(r[1])}</b></div><i><em></em></i></div>`).join("")}</div>
+      <p class="dm-roles">${I("briefcase")} ${t.out}</p></div>
+  </div>
+  <p class="srcs">Source: <a href="${d.src[1]}" target="_blank" rel="noopener">${esc(d.src[0])}</a>. Market figures for India; pay varies by city, company and skills. These are not placement or salary guarantees.</p>
+  <div class="getp"><span class="getp-n">${I("briefcase")}</span><div><span class="eyebrow">Get placed</span><h2 class="ch2">Companies hiring for these roles</h2></div></div>
+  ${companyWall(co,"Companies that hire "+d.role+"s in India")}
+  <p class="srcs">Examples of companies that hire for these roles in India. This is an industry list, not a list of Arivu placement partners. Our placement team refers you to 100+ partner companies.</p>`;
+}
+
+/* ---------- Mascots ---------- */
+function owlSVG(){return`<svg class="m-svg" viewBox="0 0 120 140" aria-hidden="true">
+  <defs><linearGradient id="owB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46f0bf"/><stop offset="1" stop-color="#0d8a74"/></linearGradient>
+    <radialGradient id="owE" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#f3fffb"/><stop offset="1" stop-color="#c4f5e3"/></radialGradient></defs>
+  <ellipse class="m-sh" cx="60" cy="135" rx="30" ry="4"/>
+  <g class="m-body">
+    <g class="m-wl"><path d="M24 66 C8 80 8 104 24 114 C30 98 32 80 24 66Z" fill="#0f977c"/></g>
+    <g class="m-wr"><path d="M96 66 C112 80 112 104 96 114 C90 98 88 80 96 66Z" fill="#0f977c"/></g>
+    <path d="M60 20 C88 20 100 44 100 74 C100 108 84 128 60 128 C36 128 20 108 20 74 C20 44 32 20 60 20Z" fill="url(#owB)"/>
+    <path d="M60 64 C78 64 86 82 86 100 C86 116 76 124 60 124 C44 124 34 116 34 100 C34 82 42 64 60 64Z" fill="url(#owE)"/>
+    <path d="M44 86q4 4 8 0q4 4 8 0q4 4 8 0M40 96q4 4 8 0q4 4 8 0q4 4 8 0q4 4 8 0" stroke="#86dcc0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <ellipse cx="44" cy="52" rx="17" ry="16" fill="url(#owE)"/><ellipse cx="76" cy="52" rx="17" ry="16" fill="url(#owE)"/>
+    <g class="m-eye"><circle cx="44" cy="52" r="10" fill="#fff"/><g class="m-pup"><circle cx="44" cy="53" r="5.6" fill="#1a1440"/><circle cx="46.2" cy="50.6" r="1.9" fill="#fff"/></g></g>
+    <g class="m-eye"><circle cx="76" cy="52" r="10" fill="#fff"/><g class="m-pup"><circle cx="76" cy="53" r="5.6" fill="#1a1440"/><circle cx="78.2" cy="50.6" r="1.9" fill="#fff"/></g></g>
+    <g fill="rgba(170,235,255,.16)" stroke="#241a5e" stroke-width="3"><circle cx="44" cy="52" r="13"/><circle cx="76" cy="52" r="13"/></g>
+    <path d="M57 51q3-4 6 0M31 49l-9-3M89 49l9-3" stroke="#241a5e" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M55 62h10l-5 10z" fill="#ffb703"/>
+    <ellipse cx="34" cy="68" rx="5" ry="3" fill="#ff8fc8" opacity=".55"/><ellipse cx="86" cy="68" rx="5" ry="3" fill="#ff8fc8" opacity=".55"/>
+    <g class="m-cap"><path d="M60 6 L94 18 L60 30 L26 18Z" fill="#241a5e"/><path d="M42 23v8c10 5 26 5 36 0v-8L60 30z" fill="#1a1440"/>
+      <g class="m-tas"><path d="M60 18 L88 24 L88 36" stroke="#ffd36b" stroke-width="2" fill="none"/><circle cx="88" cy="38" r="3.4" fill="#ffd36b"/></g></g>
+    <path d="M50 127c-2 4 8 4 6 0M64 127c-2 4 8 4 6 0" fill="#ffb703" stroke="#e08f00" stroke-width="1.5"/>
+    <g class="m-book"><path d="M33 100 L60 106 L87 100 L87 123 L60 128 L33 123Z" fill="#ff5fd2"/>
+      <path d="M36 99 L60 104 L60 125 L36 120Z" fill="#fff"/><path d="M84 99 L60 104 L60 125 L84 120Z" fill="#f3f0ff"/>
+      <path d="M40 106l15 3M40 111l15 3M40 116l11 2M65 109l15-3M65 114l15-3" stroke="#9d7bff" stroke-width="1.4" stroke-linecap="round"/>
+      <path class="m-page" d="M84 99 L60 104 L60 125 L84 120Z" fill="#fff" stroke="#e5dcff" stroke-width=".8"/></g>
+  </g></svg>`}
+function eleSVG(){return`<svg class="m-svg" viewBox="0 0 140 140" aria-hidden="true">
+  <defs><linearGradient id="elB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c3ff"/><stop offset="1" stop-color="#6a73f2"/></linearGradient></defs>
+  <ellipse class="m-sh" cx="70" cy="135" rx="38" ry="4"/>
+  <g class="m-body">
+    <g class="m-code" aria-hidden="true"><text x="34" y="96">&lt;/&gt;</text><text x="98" y="92">AI</text><text x="64" y="90">{ }</text></g>
+    <g class="m-el"><path d="M44 38 C10 26 2 70 18 90 C28 102 46 94 50 80Z" fill="url(#elB)"/><path d="M40 46 C18 40 14 70 24 82 C31 90 42 84 44 76Z" fill="#ffc2e0" opacity=".85"/></g>
+    <g class="m-er"><path d="M96 38 C130 26 138 70 122 90 C112 102 94 94 90 80Z" fill="url(#elB)"/><path d="M100 46 C122 40 126 70 116 82 C109 90 98 84 96 76Z" fill="#ffc2e0" opacity=".85"/></g>
+    <ellipse cx="70" cy="114" rx="30" ry="18" fill="#7480f3"/>
+    <ellipse cx="70" cy="60" rx="34" ry="32" fill="url(#elB)"/>
+    <path d="M58 30q12-8 24 0" stroke="#c9d8ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+    <g class="m-eye"><circle cx="56" cy="58" r="7.5" fill="#fff"/><g class="m-pup"><circle cx="56" cy="59" r="4.2" fill="#1a1440"/><circle cx="57.6" cy="57.2" r="1.5" fill="#fff"/></g></g>
+    <g class="m-eye"><circle cx="84" cy="58" r="7.5" fill="#fff"/><g class="m-pup"><circle cx="84" cy="59" r="4.2" fill="#1a1440"/><circle cx="85.6" cy="57.2" r="1.5" fill="#fff"/></g></g>
+    <ellipse cx="47" cy="72" rx="6" ry="3.5" fill="#ff8fc8" opacity=".6"/><ellipse cx="93" cy="72" rx="6" ry="3.5" fill="#ff8fc8" opacity=".6"/>
+    <path d="M36 54 C36 14 104 14 104 54" stroke="#241a5e" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <rect x="29" y="46" width="12" height="20" rx="5" fill="#ff5fd2"/><rect x="99" y="46" width="12" height="20" rx="5" fill="#ff5fd2"/>
+    <path d="M34 64 C36 82 44 86 54 86" stroke="#241a5e" stroke-width="3" fill="none" stroke-linecap="round"/><circle class="m-mic" cx="56" cy="86" r="3.8" fill="#35e7ff"/>
+    <g class="m-lap"><path d="M40 94 L100 94 L102 122 L38 122Z" fill="#2b2f6b"/><path d="M42 96 L98 96 L100 120 L40 120Z" fill="#33397d"/>
+      <circle class="m-logo" cx="70" cy="108" r="5" fill="#27f5c2"/><path d="M30 122 L110 122 L116 130 L24 130Z" fill="#c9d3ff"/><path d="M60 125h20" stroke="#8f9ae8" stroke-width="2" stroke-linecap="round"/></g>
+    <g class="m-tr"><path d="M62 76 C60 92 64 102 58 112 C55 117 60 121 64 117 C72 106 78 92 78 76Z" fill="#7d8af6"/><path d="M62 106q5 2 9 0M63 98q5 2 9 0" stroke="#5c64d9" stroke-width="1.4" fill="none"/></g>
+  </g></svg>`}
+function mascot(k){const owl=k==="owl";return`<button class="masc ${k}" data-masc="${k}" aria-label="${owl?"Nila the owl":"Kutti the elephant"}: tap for a tip"><span class="mbub" aria-live="polite"></span>${owl?owlSVG():eleSVG()}<span class="m-name">${owl?"Nila":"Kutti"}</span></button>`}
+
+/* ---------- Admission bar ---------- */
+function admList(c){
+  const pool=c?[c,...COURSES.filter(x=>x.track===c.track&&x.id!==c.id)]:COURSES.filter(x=>x.track!=="lang");
+  const rows=[];pool.forEach(x=>batches(x).forEach(b=>rows.push({c:x,b})));
+  rows.sort((a,b)=>a.b.t-b.b.t||(c&&a.c===c?-1:0));
+  const seen=new Set();return rows.filter(r=>{const k=r.c.id+r.b.kind;if(seen.has(k))return false;seen.add(k);return true}).slice(0,c?5:7);
+}
+function startsIn(t){const d=Math.round((t-todayUTC())/DAY);return d<=0?"Starts today":d===1?"Starts tomorrow":`Starts in ${d} days`}
+function admBar(c){
+  const L=admList(c),f=L[0],t=TRACKS[f.c.track];
+  return`<section class="adm anim-on" aria-label="Admissions open"><div class="wrap"><div class="adm-in">
+    ${mascot("owl")}
+    <div class="adm-card" style="--c:${t.color}">
+      <div class="adm-top"><span class="adm-tag"><i></i>Admissions open</span><span class="adm-cd" data-cd="${f.b.t}" aria-label="${startsIn(f.b.t)}">${["d","h","m","s"].map(u=>`<span><b data-u="${u}">00</b><small>${u}</small></span>`).join("")}</span></div>
+      <div class="adm-main"><div class="adm-date"><small>Next batch</small><b>${fmtD(f.b.t,{day:"numeric",month:"short"})}</b><span class="adm-si">${startsIn(f.b.t)}</span></div>
+        <div class="adm-what"><button class="adm-chip" data-course="${f.c.id}">${I(t.ic)}${esc(f.c.short)}</button><span>${I("pin")} Puducherry · Villupuram · ${I("monitor")} Live online</span><span>${I("calendar")} ${f.b.kind} · ${sched(f.c,f.b.kind)}</span></div></div>
+      <div class="adm-act"><div class="adm-dd"><button class="btn btn-line btn-sm" data-admdd aria-expanded="false" aria-controls="admlist">${I("calendar")} Upcoming batches <span class="car" aria-hidden="true">▾</span></button>
+          <div class="adm-list" id="admlist" hidden>${L.map(r=>`<button data-course="${r.c.id}"><span class="al-d"><b>${new Date(r.b.t).getUTCDate()}</b>${fmtD(r.b.t,{month:"short"})}</span><span class="al-c"><b>${esc(r.c.short)}</b><small>${r.b.kind} · ${startsIn(r.b.t).replace("Starts ","")}</small></span><span class="al-go">→</span></button>`).join("")}</div></div>
+        <a class="btn btn-flame btn-sm" href="tel:+918300094669">${I("phone")} Call 83000 94669</a></div>
+    </div>
+    ${mascot("ele")}
+  </div></div></section>`;
+}
+
+(function(){
+  const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const LINES={
+    owl:()=>{const f=admList(state.route==="course"?course(state.courseId):null)[0];return[`Hoo! ${f.c.short}: ${startsIn(f.b.t).toLowerCase()}.`,"Arivu means knowledge. I'm here for that.","Tap “Upcoming batches” to see every date.","I've read every syllabus. Twice.","Classes are recorded, so you never miss one."]},
+    ele:()=>["Questions? Call 83000 94669.","Elephants never forget. Recordings help you too!","Weekend batches suit working people.","Tap “Book a free demo” to try a class.","Classroom in Puducherry and Villupuram, or live online."]
+  };
+  const idx={owl:0,ele:0};
+  function say(m,txt){const b=m.querySelector(".mbub");b.textContent=txt;m.classList.add("talk");clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove("talk"),3600)}
+  document.addEventListener("click",e=>{
+    const m=e.target.closest("[data-masc]");
+    if(m){const k=m.dataset.masc,L=LINES[k]();say(m,L[idx[k]++%L.length]);m.classList.remove("hop");void m.offsetWidth;m.classList.add("hop");return}
+    const dd=e.target.closest("[data-admdd]"),open=$(".adm-list:not([hidden])");
+    if(dd){const l=dd.nextElementSibling,o=l.hidden;l.hidden=!o;dd.setAttribute("aria-expanded",String(o));if(o){const owl=$(".masc.owl");if(owl)say(owl,"Pick a date. Tap one to see the program.")}return}
+    if(open&&!e.composedPath().includes(open)){open.hidden=true;const b=$("[data-admdd]");if(b)b.setAttribute("aria-expanded","false")}
+  });
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){const o=$(".adm-list:not([hidden])");if(o){o.hidden=true;const b=$("[data-admdd]");b.setAttribute("aria-expanded","false");b.focus()}}});
+  /* eyes follow the pointer; on touch, they follow the scroll */
+  let px=innerWidth/2,py=innerHeight/2,q=false;
+  function look(){q=false;$$(".masc").forEach(m=>{const r=m.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    const cx=r.left+r.width/2,cy=r.top+r.height*.4,dx=px-cx,dy=py-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/260);
+    m.querySelectorAll(".m-pup").forEach(p=>p.style.transform=`translate(${(dx/d*2.8*k).toFixed(2)}px,${(dy/d*2.4*k).toFixed(2)}px)`);
+    m.style.setProperty("--lean",Math.max(-7,Math.min(7,dx/90)).toFixed(2)+"deg")})}
+  const req=()=>{if(!q){q=true;requestAnimationFrame(look)}};
+  if(!RM){addEventListener("pointermove",e=>{px=e.clientX;py=e.clientY;req()},{passive:true});
+    let ly=scrollY;addEventListener("scroll",()=>{const v=scrollY-ly;ly=scrollY;py=innerHeight/2+(v>0?260:-260);req()},{passive:true})}
+  /* live countdown to 9:00 am IST on the batch day */
+  setInterval(()=>{const el=$(".adm-cd");if(!el)return;let s=Math.max(0,Math.floor((+el.dataset.cd+3.5*36e5-Date.now())/1000));
+    const v={d:Math.floor(s/86400),h:Math.floor(s%86400/3600),m:Math.floor(s%3600/60),s:s%60};
+    el.querySelectorAll("[data-u]").forEach(b=>{const n=String(v[b.dataset.u]).padStart(2,"0");if(b.textContent!==n){b.textContent=n;b.classList.remove("tick");void b.offsetWidth;b.classList.add("tick")}})},1000);
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("on");io.unobserve(en.target)}}),{threshold:0,rootMargin:"0px 0px -12% 0px"});
+  let greeted=false;
+  const prev=afterRender;
+  afterRender=function(){prev();
+    if(state.route==="home"&&!$(".adm")){const bc=$(".become");const at=bc?bc.parentElement:$(".hs");if(at)at.insertAdjacentHTML("afterend",admBar(null))}
+    if(state.route==="course"&&!$(".adm")){const h=$(".cx-hero");if(h)h.insertAdjacentHTML("afterend",admBar(course(state.courseId)))}
+    if(state.route==="home"&&!$(".homewall")){const s=$$("section.block").find(x=>{const e=x.querySelector(".eyebrow");return e&&/Partners/.test(e.textContent)});
+      if(s){const all=[...new Set(["genai","ds","da","de","scm","dm"].flatMap(companiesFor))].slice(0,36);
+        s.insertAdjacentHTML("beforebegin",`<section class="block homewall"><div class="wrap"><div class="getp"><span class="getp-n">${I("briefcase")}</span><div><span class="eyebrow">Get placed</span><h2 class="ch2" style="margin:0">Companies hiring for these skills</h2></div></div>${companyWall(all,"Companies that hire for data, AI, supply chain and marketing roles in India")}<p class="srcs">Examples of companies that hire for these roles in India. This is an industry list, not a list of Arivu placement partners.</p></div></section>`)}}
+    $$(".anim-on:not(.on)").forEach(x=>RM?x.classList.add("on"):io.observe(x));
+    if(!greeted&&$(".adm")){greeted=true;setTimeout(()=>{const o=$(".masc.owl");if(o&&!RM)say(o,LINES.owl()[0])},2200)}
+  };
+  render();
 })();
 </script>
 </body>

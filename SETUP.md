@@ -110,3 +110,9 @@ campuses:[["Puducherry campus","Full address coming soon"],["Villupuram campus",
 ## 7. Claims on the site
 
 Keep evidence for "first institute in Pondicherry & Villupuram" and "globally recognised certificate" (launch dates, the certifying body), and get written approval from SRM Infotech to print "In collaboration with SRM Infotech, Pondicherry" on certificates. Advertising rules (ASCI) expect claims like these to be provable.
+
+## 8. Admission bar, mascots and the careers section
+
+- The **Next batch** bar (with Nila the owl and Kutti the elephant) picks the earliest upcoming batch by itself and counts down to 9:00 am on the start day. There's nothing to update.
+- Each program page has a **Careers** tab with salary figures and a source link for each track. To change the figures, search `function demandFor` in `index.html`.
+- The **company wall** lists companies that hire for these roles in India. It is not a list of Arivu placement partners, and the site says so. To show your real placement partners instead, edit the names in `function companiesFor` and change the label text near `Get placed`. Only use company logos or names as "partners" if you have their permission.
