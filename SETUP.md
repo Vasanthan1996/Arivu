@@ -63,7 +63,7 @@ Go to **arivu-six.vercel.app → Log in** with the admin email and password from
 - **Certificates → Issue certificate**: choose the student and program, then the grade and date. The student can download it straight away.
 - **Remove** takes away someone's access immediately. **Restore** gives it back. History is never deleted.
 
-**Faculty** (only their own batches): mark attendance, record topics covered, update student progress, see the syllabus, post batch notices, and apply for leave.
+**Faculty** (only their own batches; faculty names appear only inside the portal, not on the public website): mark attendance, record topics covered, update student progress, see the syllabus, post batch notices, and apply for leave.
 
 **Students**: dashboard with next class and a Join button, timings and meeting link, attendance calendar, recordings, notes, topics covered and progress, notices and holidays, and certificate download (PDF or image).
 
@@ -93,8 +93,9 @@ Search for `const CONFIG` in `index.html`:
 ```js
 api:"https://script.google.com/macros/s/…/exec",   // your Apps Script URL (already set)
 whatsapp:"918300094669",   // WhatsApp buttons use this number
-phone:"+91 83000 94669", email:"",
-campuses:[["Puducherry campus","Full address coming soon"],["Villupuram campus","Full address coming soon"]]
+phone:"+91 83000 94669", email:"arivuinstituteofaianalytics@gmail.com",
+maps:"https://maps.app.goo.gl/sFYHtd7EHkZyHQGB7",
+campuses:[["Villupuram branch","No. 855/306, Second Floor (Above Indian Bank, …), Villupuram – 605602","https://maps.app.goo.gl/…"],["Puducherry campus","Full address coming soon"]]
 ```
 
 ## 6. Good to know
@@ -116,3 +117,7 @@ Keep evidence for "first institute in Pondicherry & Villupuram" and "globally re
 - The **Next batch** bar (with Nila the owl and Kutti the elephant) picks the earliest upcoming batch by itself and counts down to 9:00 am on the start day. There's nothing to update.
 - Each program page has a **Careers** tab with salary figures and a source link for each track. To change the figures, search `function demandFor` in `index.html`.
 - The **company wall** lists companies that hire for these roles in India. It is not a list of Arivu placement partners, and the site says so. To show your real placement partners instead, edit the names in `function companiesFor` and change the label text near `Get placed`. Only use company logos or names as "partners" if you have their permission.
+
+## 9. Grand opening banner
+
+The top bar and the home-page card announce the Villupuram branch grand opening on 5 December 2026, with a live countdown. After 5 December they switch to "Now open" by themselves, and the home-page card disappears after 31 December 2026. To change it, search `function openingHTML` and `function countdown` in `index.html`. The Puducherry address still says "Full address coming soon": edit it in `campuses:` once you have it.
