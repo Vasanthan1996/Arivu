@@ -84,7 +84,7 @@ var ARIVU_SCHEMA={
   Notes:["id","batchId","title","url","kind","date","addedBy","createdAt"],
   Events:["id","type","title","date","endDate","batchId","details","createdBy","createdAt"],
   Leaves:["id","userId","from","to","reason","status","decidedBy","decidedAt","createdAt"],
-  Certificates:["id","certNo","studentId","courseId","batchId","issueDate","grade","status","issuedBy","createdAt"],
+  Certificates:["id","certNo","studentId","courseId","batchId","issueDate","grade","status","issuedBy","createdAt","module"],
   Leads:["Received","Name","Email","WhatsApp","Program","Source","Message","Page","Status"]
 };
 
@@ -194,7 +194,7 @@ function arivuCore(db,env){
     var c=db.all("Certificates").find(function(r){return String(r.certNo).toUpperCase()===no});
     if(!c)return{found:false};
     var u=byId("Users",c.studentId);
-    return{found:true,cert:{certNo:c.certNo,name:u?u.name:"",courseId:c.courseId,issueDate:c.issueDate,grade:c.grade,status:c.status}};
+    return{found:true,cert:{certNo:c.certNo,name:u?u.name:"",courseId:c.courseId,issueDate:c.issueDate,grade:c.grade,status:c.status,module:c.module||""}};
   });
   def("login",{pub:1,write:1},function(q){
     var email=S(q.email,120).toLowerCase(),key="fail:"+email,fails=+(env.cacheGet(key)||0);
@@ -348,14 +348,15 @@ function arivuCore(db,env){
   /* Certificates (admin issues; student downloads; anyone can verify) */
   def("issueCertificate",{roles:ADMIN,write:1},function(q,u){
     var e=byId("Enrollments",q.enrollmentId);if(!e)throw err("Choose a student enrolment.");
-    var dup=db.all("Certificates").find(function(c){return c.studentId===e.studentId&&c.courseId===e.courseId&&c.status==="issued"});
-    if(dup)throw err("This student already has a certificate for this program ("+dup.certNo+").");
+    var mod=S(q.module,150);
+    var dup=db.all("Certificates").find(function(c){return c.studentId===e.studentId&&c.courseId===e.courseId&&String(c.module||"")===mod&&c.status==="issued"});
+    if(dup)throw err("This student already has "+(mod?"a certificate for "+mod:"the program certificate")+" ("+dup.certNo+").");
     var d=needDate(S(q.issueDate,10)||env.today(),"issue date"),yy=d.slice(2,4);
     var code=String(e.courseId).toUpperCase().replace(/[^A-Z]/g,"").slice(0,4)||"ARV";
     var seq=db.all("Certificates").filter(function(c){return String(c.certNo).indexOf("ARV-"+yy+"-")===0}).length+1;
     var certNo="ARV-"+yy+"-"+code+"-"+String(seq).padStart(4,"0");
-    db.insert("Certificates",{id:nextId("Certificates","C"),certNo:certNo,studentId:e.studentId,courseId:e.courseId,batchId:e.batchId,issueDate:d,grade:S(q.grade,30),status:"issued",issuedBy:u.id,createdAt:env.now()});
-    db.update("Enrollments",e,{status:"completed",progress:"100",updatedAt:env.now()});
+    db.insert("Certificates",{id:nextId("Certificates","C"),certNo:certNo,studentId:e.studentId,courseId:e.courseId,batchId:e.batchId,issueDate:d,grade:S(q.grade,30),status:"issued",issuedBy:u.id,createdAt:env.now(),module:mod});
+    if(!mod)db.update("Enrollments",e,{status:"completed",progress:"100",updatedAt:env.now()});
     return{certNo:certNo};
   });
   def("setCertificateStatus",{roles:ADMIN,write:1},function(q){var c=byId("Certificates",q.id);if(!c)throw err("Certificate not found.");db.update("Certificates",c,{status:q.status==="issued"?"issued":"revoked"});return{}});

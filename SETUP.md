@@ -33,7 +33,7 @@ Your website already points to your existing script URL (`…/macros/s/AKfycbxP9
    The log should say *"Admin account created for …"*. Your Sheet now has these tabs:
    Users, Sessions, Batches, Enrollments, Attendance, Topics, Recordings, Notes, Events, Leaves, Certificates, Leads.
    Existing leads stay where they are. A Status column is added.
-7. Publish the new code **without changing the URL**:
+7. Publish the new code **without changing the URL** (do this every time you get a new Code.gs, including this update for course certificates):
    **Deploy → Manage deployments → pencil icon (Edit) → Version: New version → Deploy**.
    Keep *Execute as: Me* and *Who has access: Anyone*.
 
@@ -46,11 +46,11 @@ Your website already points to your existing script URL (`…/macros/s/AKfycbxP9
 
 1. Open your repository on github.com, then click **Add file → Upload files**.
 2. Drag in `index.html`, `favicon.svg`, `robots.txt`, `sitemap.xml`, `SETUP.md` and the `img` folder. **Don't upload `apps-script`**; it isn't needed on the website.
-3. Click **Commit changes**. The site updates at https://arivu-six.vercel.app in about a minute.
+3. Click **Commit changes**. The site updates at https://www.arivu.online in about a minute.
 
 ## 3. First login and daily use
 
-Go to **arivu-six.vercel.app → Log in** with the admin email and password from step 1, then change your password under **Profile**.
+Go to **www.arivu.online → Log in** with the admin email and password from step 1, then change your password under **Profile**.
 
 **Admin (full access)**
 - **Faculty → Add faculty**: name, email, WhatsApp and a temporary password. Share the login with them on WhatsApp.
@@ -67,7 +67,7 @@ Go to **arivu-six.vercel.app → Log in** with the admin email and password from
 
 **Students**: dashboard with next class and a Join button, timings and meeting link, attendance calendar, recordings, notes, topics covered and progress, notices and holidays, and certificate download (PDF or image).
 
-**Anyone**: can check a certificate number at **arivu-six.vercel.app/#verify**. The number is printed on every certificate.
+**Anyone**: can check a certificate number at **www.arivu.online/#verify**. The number is printed on every certificate.
 
 Only admins can create or remove accounts, and there is no public sign-up. To make a second admin, create them as faculty, then change their `role` cell in the **Users** tab of the Sheet from `faculty` to `admin`.
 
@@ -121,3 +121,27 @@ Keep evidence for "first institute in Pondicherry & Villupuram" and "globally re
 ## 9. Grand opening banner
 
 The top bar and the home-page card announce the Villupuram branch grand opening on 5 December 2026, with a live countdown. After 5 December they switch to "Now open" by themselves, and the home-page card disappears after 31 December 2026. To change it, search `function openingHTML` and `function countdown` in `index.html`. The Puducherry address still says "Full address coming soon": edit it in `campuses:` once you have it.
+
+## 10. Your new domain: www.arivu.online
+
+1. In Vercel, open your project, then **Settings → Domains**. Add `www.arivu.online` and `arivu.online`.
+2. Vercel shows the DNS records to add. Add them exactly as shown in the DNS settings where you bought the domain. Usually that is an **A** record for `@` and a **CNAME** record for `www`.
+3. Choose `www.arivu.online` as the main domain and let `arivu.online` redirect to it.
+4. Wait for both to show **Valid Configuration** (minutes to a few hours). HTTPS is set up automatically.
+
+The website, sitemap, Google search details and every certificate already use www.arivu.online. The old vercel.app address keeps working too.
+
+## 11. Fees and course certificates
+
+- Fees and offer prices are in `index.html`. Search `fee:[`. The first number is the regular fee and the second is the offer price, for example `fee:[90000,35000]`. Programs without `fee` show "Call for fees".
+- Advertising rules (ASCI) expect a struck-out "regular" fee to be a price you really charge. Keep a record of it.
+- **Course certificates:** in **Admin → Certificates → Issue certificate**, choose the student, then **Certificate for**: either the full program or one module (for example "Python programming"). Each certificate gets its own number, and anyone can verify it. Issuing the full program certificate marks the student as completed.
+- This needs the new `apps-script/Code.gs` (step 1). The Certificates tab gets a new `module` column by itself; you don't need to run setup again.
+
+## 12. MSME (Udyam) registration
+
+Your Udyam number (UDYAM-TN-31-0118710) is shown in the footer, on the Contact page, in brochures and on every certificate. Describe it as "MSME (Udyam) registered". It is a business registration, so don't call it a government approval or recognition of the courses.
+
+## 13. Google Business Profile
+
+See `GOOGLE_BUSINESS_PROFILE.txt` for the steps and text to paste. Once your profile is verified, copy its review link and paste it into `gbpReview:""` in `const CONFIG` in `index.html`. A "Write a Google review" link then appears in the footer and on the Contact page.

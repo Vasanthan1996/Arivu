@@ -1,0 +1,52 @@
+GOOGLE BUSINESS PROFILE - ARIVU INSTITUTE OF AI & ANALYTICS
+============================================================
+
+STEPS
+1. Go to https://business.google.com and sign in with arivuinstituteofaianalytics@gmail.com.
+2. Search for "Arivu Institute of AI & Analytics". If Google already has a listing at your
+   Maps pin, click "Claim this business". Otherwise click "Add your business".
+3. Fill in the details below. Use the same name, address and phone as on the website and
+   the Udyam certificate. Google checks that they match.
+4. Verify the profile. Google usually asks for a short video showing the signboard, the
+   classroom and proof you manage the business (for example the Udyam certificate).
+5. After verification:
+   - Add photos: signboard, entrance, classroom, lab, students in class (with permission).
+   - Add each program under "Products" or "Services" with its offer price.
+   - Post the grand opening (5 December 2026) as an "Event" post.
+   - Open "Ask for reviews", copy the review link, and send it to students after class.
+     Paste the same link into gbpReview in index.html so the website shows it too.
+   Only ask real students for reviews. Don't offer gifts or discounts in return;
+   Google removes reviews that break its rules.
+
+BUSINESS DETAILS
+Business name:      Arivu Institute of AI & Analytics
+Primary category:   Computer training school
+Extra categories:   Educational institution; Training centre
+Address:            No. 855/306, Second Floor, Above Indian Bank,
+                    next to Municipality Higher Secondary School,
+                    East Pondy Road, Villupuram, Tamil Nadu 605602
+Map pin:            https://maps.app.goo.gl/sFYHtd7EHkZyHQGB7
+Phone:              083000 94669
+Website:            https://www.arivu.online
+Email:              arivuinstituteofaianalytics@gmail.com
+Opening date:       5 December 2026
+Hours:              (enter your real class and office hours)
+
+DESCRIPTION (paste as is, under 750 characters)
+Arivu Institute of AI & Analytics in Villupuram offers practical, job-focused training in
+Data Science, Artificial Intelligence, Generative AI and Agentic AI, Data Analytics,
+Advanced Excel, Power BI, Tableau, SQL Server and Python. Classes run in our East Pondy Road
+classroom and live online, in English and Tamil, with weekday and weekend batches. Every
+program includes hands-on projects, class recordings, a separate certificate for each course
+you complete (in collaboration with SRM Infotech, Pondicherry) and placement support.
+MSME (Udyam) registered: UDYAM-TN-31-0118710. Book a free demo class today.
+
+SERVICES / PRODUCTS (name - regular fee - offer price)
+Full-Stack AI Engineer Program (8 months) - Rs 2,00,000 - Rs 50,000
+Post Graduate Program in Generative AI and Agentic AI (6 months) - Rs 1,50,000 - Rs 50,000
+Generative AI Masters Program - Rs 1,00,000 - Rs 45,000
+Master in Data Science and Artificial Intelligence - Rs 90,000 - Rs 35,000
+Master in Data Analytics - Rs 50,000 - Rs 20,000
+Master in Advanced Excel - Rs 15,000 - Rs 6,000
+Master in Power BI - Rs 15,000 - Rs 10,000
+Master in Tableau - Rs 15,000 - Rs 10,000
