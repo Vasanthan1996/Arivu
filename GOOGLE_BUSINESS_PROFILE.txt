@@ -12,7 +12,7 @@ STEPS
 5. After verification:
    - Add photos: signboard, entrance, classroom, lab, students in class (with permission).
    - Add each program under "Products" or "Services" with its offer price.
-   - Post the grand opening (5 December 2026) as an "Event" post.
+   - Post the grand opening (Sunday 13 December 2026, 7:45-8:45 AM) as an "Event" post.
    - Open "Ask for reviews", copy the review link, and send it to students after class.
      Paste the same link into gbpReview in index.html so the website shows it too.
    Only ask real students for reviews. Don't offer gifts or discounts in return;
@@ -29,7 +29,7 @@ Map pin:            https://maps.app.goo.gl/sFYHtd7EHkZyHQGB7
 Phone:              083000 94669
 Website:            https://www.arivu.online
 Email:              arivuinstituteofaianalytics@gmail.com
-Opening date:       5 December 2026
+Opening date:       13 December 2026 (ceremony 7:45-8:45 AM)
 Hours:              (enter your real class and office hours)
 
 DESCRIPTION (paste as is, under 750 characters)

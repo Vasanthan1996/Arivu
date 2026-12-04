@@ -1583,6 +1583,7 @@ a.btn-white{color:#081a4a!important}a.btn-line,a.btn-ghost{color:var(--ink)!impo
 @media (prefers-reduced-motion:reduce){.go-conf,.go-date,.go-rib::after{animation:none}.go-conf{display:none}.gopen .go-card{opacity:1;transform:none;transition:none}}
 @media print{.gopen{display:none}}
 .offer a.chipbtn{color:#fff!important;text-decoration:none}
+.go-time{display:block;margin-top:8px;font:800 14px/1 Poppins,sans-serif;font-style:normal;color:#fff;background:linear-gradient(90deg,#e0337a,#ff8a3d);padding:6px 10px;border-radius:999px}
 
 /* ===== v14: fees, course certificates ===== */
 .xc-fee,.cx-fee,.bro-fee{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
@@ -1614,7 +1615,7 @@ a.btn-white{color:#081a4a!important}a.btn-line,a.btn-ghost{color:var(--ink)!impo
 <a class="skip" href="#app">Skip to content</a>
 <div id="progress" aria-hidden="true"></div>
 <div class="claim"><div class="wrap"><span class="trophy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9.5 17h5"/></svg></span><span>Pondicherry &amp; Villupuram's first institute to introduce MLOps, Full-Stack AI &amp; Supply Chain Analytics</span><span class="claim-sep" aria-hidden="true">|</span><span>100% placement support</span></div></div>
-<div class="offer"><div class="wrap"><span id="gobar">🎉 <b>Grand opening</b> · Villupuram branch · Fri, 5 Dec 2026 · in <span class="cd" id="cd">--</span></span><a class="chipbtn" href="https://maps.app.goo.gl/sFYHtd7EHkZyHQGB7" target="_blank" rel="noopener">Get directions</a><a class="callnow" href="tel:+918300094669" aria-label="Call Arivu on 83000 94669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>83000 94669</span></a><button class="chipbtn" data-act="enq">Book a free demo</button></div></div>
+<div class="offer"><div class="wrap"><span id="gobar">🎉 <b>Grand opening</b> · Villupuram branch · Sun, 13 Dec 2026, 7:45 AM · in <span class="cd" id="cd">--</span></span><a class="chipbtn" href="https://maps.app.goo.gl/sFYHtd7EHkZyHQGB7" target="_blank" rel="noopener">Get directions</a><a class="callnow" href="tel:+918300094669" aria-label="Call Arivu on 83000 94669"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span>83000 94669</span></a><button class="chipbtn" data-act="enq">Book a free demo</button></div></div>
 <header class="topbar" id="topbar">
   <div class="wrap">
     <button class="logo" data-go="home" aria-label="Arivu Institute of AI and Analytics, home"><span id="logo1"></span><span class="logo-txt"><b>Arivu<span>.</span></b><small>Institute of AI &amp; Analytics</small></span></button>
@@ -2250,9 +2251,9 @@ function mock(c,big=false){
 const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const FINE=matchMedia("(hover:hover) and (pointer:fine)").matches;
 let uid=0;
-function logoSVG(size=46){const k="lg"+(uid++);return`<svg viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="${k}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1a4f"/><stop offset="1" stop-color="#1f4ae0"/></linearGradient><linearGradient id="${k}b" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff6a2b"/><stop offset="1" stop-color="#ffb703"/></linearGradient></defs>
+function logoSVG(size=46){const k="lg"+(uid++);return`<svg viewBox="0 0 48 48" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="${k}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1a4f"/><stop offset="1" stop-color="#1f4ae0"/></linearGradient><linearGradient id="${k}b" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#ff6a2b"/><stop offset="1" stop-color="#ffb703"/></linearGradient><linearGradient id="${k}c" gradientUnits="userSpaceOnUse" x1="14" y1="28" x2="34" y2="28"><stop offset="0" stop-color="#ff6a2b"/><stop offset="1" stop-color="#ffb703"/></linearGradient></defs>
 <rect width="48" height="48" rx="14" fill="url(#${k}a)"/><path d="M11 37 L24 10 L37 37" fill="none" stroke="#fff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M16.5 28 H31.5" stroke="url(#${k}b)" stroke-width="3.6" stroke-linecap="round"/><circle cx="16.5" cy="28" r="2.6" fill="#7fd8ff"/><circle cx="24" cy="28" r="2.6" fill="#fff"/><circle cx="31.5" cy="28" r="2.6" fill="#7fd8ff"/>
+<path d="M16.5 28 H31.5" stroke="url(#${k}c)" stroke-width="3.6" stroke-linecap="round"/><circle cx="16.5" cy="28" r="2.6" fill="#7fd8ff"/><circle cx="24" cy="28" r="2.6" fill="#fff"/><circle cx="31.5" cy="28" r="2.6" fill="#7fd8ff"/>
 <circle cx="24" cy="10" r="4" fill="url(#${k}b)"/><path d="M33 8l1.2 2.6 2.6 1.2-2.6 1.2L33 15.6l-1.2-2.6-2.6-1.2 2.6-1.2z" fill="#ffb703"/></svg>`}
 
 const HS=[
@@ -3691,7 +3692,7 @@ function scrollSpy(){
 function pauseSvg(){if(REDUCED)$$("svg").forEach(s=>s.pauseAnimations&&s.pauseAnimations())}
 let cdTimer=null;
 function countdown(){
-  const OPEN=Date.UTC(2026,11,5)-5.5*36e5,p=n=>String(n).padStart(2,"0"),cd=$("#cd");if(!cd)return;
+  const OPEN=Date.UTC(2026,11,13,7,45)-5.5*36e5,p=n=>String(n).padStart(2,"0"),cd=$("#cd");if(!cd)return;
   const tick=()=>{let s=Math.floor((OPEN-Date.now())/1000);if(s<=0){$("#gobar").innerHTML="<b>Now open</b> · Our Villupuram branch is open on East Pondy Road";clearInterval(cdTimer);return}
     const d=Math.floor(s/86400);s%=86400;cd.textContent=`${d}d ${p(Math.floor(s/3600))}h ${p(Math.floor(s%3600/60))}m ${p(s%60)}s`};
   clearInterval(cdTimer);tick();cdTimer=setInterval(tick,1000);
@@ -4378,7 +4379,7 @@ function admBar(c){
   const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const LINES={
     owl:()=>{const f=admList(state.route==="course"?course(state.courseId):null)[0];return[`Hoo! ${f.c.short}: ${startsIn(f.b.t).toLowerCase()}.`,"Arivu means knowledge. I'm here for that.","Tap “Upcoming batches” to see every date.","I've read every syllabus. Twice.","Classes are recorded, so you never miss one."]},
-    ele:()=>[Date.now()<Date.UTC(2026,11,5,12)?"Grand opening in Villupuram on 5 Dec! Come say hi.":"Our Villupuram branch is now open!","Questions? Call 83000 94669.","Elephants never forget. Recordings help you too!","Weekend batches suit working people.","Tap “Book a free demo” to try a class.","Classroom in Puducherry and Villupuram, or live online."]
+    ele:()=>[Date.now()<Date.UTC(2026,11,13,6)?"Grand opening in Villupuram on Sunday 13 Dec, 7:45 AM! Come say hi.":"Our Villupuram branch is now open!","Questions? Call 83000 94669.","Elephants never forget. Recordings help you too!","Weekend batches suit working people.","Tap “Book a free demo” to try a class.","Classroom in Puducherry and Villupuram, or live online."]
   };
   const idx={owl:0,ele:0};
   function say(m,txt){const b=m.querySelector(".mbub");b.textContent=txt;m.classList.add("talk");clearTimeout(m._t);m._t=setTimeout(()=>m.classList.remove("talk"),3600)}
@@ -4418,9 +4419,9 @@ function admBar(c){
   render();
 })();
 
-/* ===== Villupuram branch grand opening (5 Dec 2026) ===== */
+/* ===== Villupuram branch grand opening (Sunday 13 Dec 2026, 7:45–8:45 AM IST) ===== */
 function openingHTML(){
-  const OPEN=Date.UTC(2026,11,5)-5.5*36e5,now=Date.now();
+  const OPEN=Date.UTC(2026,11,13,7,45)-5.5*36e5,now=Date.now();
   if(now>Date.UTC(2026,11,31))return"";
   const open=now>=OPEN,addr=CONFIG.campuses[0][1],map=CONFIG.maps;
   const conf=Array.from({length:18},(_,i)=>`<i style="--x:${(i*37)%100}%;--d:${(i%6)*.55}s;--h:${(i*53)%360};--r:${(i*29)%180}deg"></i>`).join("");
@@ -4428,12 +4429,12 @@ function openingHTML(){
     <div class="go-conf" aria-hidden="true">${conf}</div>
     <div class="go-l">
       <span class="go-tag">${open?"Now open":"Grand opening"}</span>
-      <h2>${open?"Our Villupuram branch is now open":`Our Villupuram branch opens on <em>5 December 2026</em>`}</h2>
-      <p>${open?"Visit our new classroom, meet the team and book a free demo class.":"Join us on opening day. Visit the new classroom, meet the team and book a free demo class."}</p>
+      <h2>${open?"Our Villupuram branch is now open":`Our Villupuram branch opens on <em>13 December 2026</em>`}</h2>
+      <p>${open?"Visit our new classroom, meet the team and book a free demo class.":"Join us for the opening ceremony on Sunday, 13 December, from 7:45 to 8:45 AM. Visit the new classroom, meet the team and book a free demo class."}</p>
       <div class="go-addr">${I("pin")}<span><b>Arivu Institute of AI &amp; Analytics, Villupuram</b>${esc(addr)}</span></div>
-      <div class="go-btns"><a class="btn btn-flame" href="${map}" target="_blank" rel="noopener">${I("pin")} Get directions</a><a class="btn btn-line" href="tel:+918300094669">${I("phone")} 83000 94669</a><a class="btn btn-line" href="mailto:${CONFIG.email}">${I("mail")} Email us</a></div>
+      <div class="go-btns"><a class="btn btn-flame" href="${map}" target="_blank" rel="noopener">${I("pin")} Get directions</a><a class="btn btn-line" href="tel:+918300094669">${I("phone")} 83000 94669</a><a class="btn btn-line" href="mailto:${CONFIG.email}">${I("mail")} Email us</a><a class="btn btn-line" href="img/arivu-grand-opening-invitation.jpg" download>${I("download")} Invitation</a></div>
     </div>
-    <div class="go-r"><div class="go-date"><span class="go-rib" aria-hidden="true"></span><small>Friday</small><b>05</b><span>December 2026</span></div>
+    <div class="go-r"><div class="go-date"><span class="go-rib" aria-hidden="true"></span><small>Sunday</small><b>13</b><span>December 2026</span><em class="go-time">7:45 – 8:45 AM</em></div>
       ${open?"":`<div class="go-cd" data-open="${OPEN}" aria-label="Countdown to the grand opening">${["d","h","m","s"].map(u=>`<span><b data-g="${u}">00</b><small>${u}</small></span>`).join("")}</div>`}</div>
   </div></div></section>`;
 }

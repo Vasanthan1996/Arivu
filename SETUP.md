@@ -120,7 +120,7 @@ Keep evidence for "first institute in Pondicherry & Villupuram" and "globally re
 
 ## 9. Grand opening banner
 
-The top bar and the home-page card announce the Villupuram branch grand opening on 5 December 2026, with a live countdown. After 5 December they switch to "Now open" by themselves, and the home-page card disappears after 31 December 2026. To change it, search `function openingHTML` and `function countdown` in `index.html`. The Puducherry address still says "Full address coming soon": edit it in `campuses:` once you have it.
+The top bar and the home-page card announce the Villupuram branch grand opening on Sunday 13 December 2026 (7:45 to 8:45 AM), with a live countdown. After the opening they switch to "Now open" by themselves, and the home-page card disappears after 31 December 2026. To change it, search `function openingHTML` and `function countdown` in `index.html`. The Puducherry address still says "Full address coming soon": edit it in `campuses:` once you have it.
 
 ## 10. Your new domain: www.arivu.online
 
