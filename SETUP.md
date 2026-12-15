@@ -118,9 +118,11 @@ Keep evidence for "first institute in Pondicherry & Villupuram" and "globally re
 - Each program page has a **Careers** tab with salary figures and a source link for each track. To change the figures, search `function demandFor` in `index.html`.
 - The **company wall** lists companies that hire for these roles in India. It is not a list of Arivu placement partners, and the site says so. To show your real placement partners instead, edit the names in `function companiesFor` and change the label text near `Get placed`. Only use company logos or names as "partners" if you have their permission.
 
-## 9. Grand opening banner
+## 9. "Now open" card and student benefits
 
-The top bar and the home-page card announce the Villupuram branch grand opening on Sunday 13 December 2026 (7:45 to 8:45 AM), with a live countdown. After the opening they switch to "Now open" by themselves, and the home-page card disappears after 31 December 2026. To change it, search `function openingHTML` and `function countdown` in `index.html`. The Puducherry address still says "Full address coming soon": edit it in `campuses:` once you have it.
+The Villupuram branch opened on Monday 14 December 2026. The top bar and the home-page "Now open" card say so; the card hides itself after 31 January 2027. To change it, search `function openingHTML` in `index.html`.
+
+The **Student benefits** section (home page, and a short strip on every program page) lists: LMS student portal, free Arivu bag and study kit for the first 100 students, digital notes, and easy EMI options. Edit them in `const BENEFITS` in `index.html`. When the 100 kits are given out, remove that line.
 
 ## 10. Your new domain: www.arivu.online
 
