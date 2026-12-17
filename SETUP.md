@@ -147,3 +147,15 @@ Your Udyam number (UDYAM-TN-31-0118710) is shown in the footer, on the Contact p
 ## 13. Google Business Profile
 
 See `GOOGLE_BUSINESS_PROFILE.txt` for the steps and text to paste. Once your profile is verified, copy its review link and paste it into `gbpReview:""` in `const CONFIG` in `index.html`. A "Write a Google review" link then appears in the footer and on the Contact page.
+
+## 10. December 2026 additions (v19)
+
+- **Languages & IELTS** track now includes IELTS, PTE/TOEFL, CELPIP/PTE Core and Hindi, taught with partner **Maarifa Coaching Centre** (photos in `img/maarifa-*.jpg`). Language fees show "call for fee".
+- New pages: `#colleges` (partnership options, programs, proposal PDFs in `docs/`, meeting form → Leads sheet), `#uae` (Careers in the UAE) and `#guides`.
+- Static SEO guides live in `/guides/*.html` and are listed in `sitemap.xml`.
+- Home: "AI skills + English" hero slide and band, Maarifa section, 1-minute course quiz, guides, Google review prompt.
+- Course pages: EMI calculator (indicative split of the offer fee) and Maarifa badge on language courses.
+- Free demo form: demo date + preferred time; after booking, WhatsApp opens with the details pre-filled.
+- Tamil switch (தமிழ்) in the menu translates the main headings, buttons and course summaries; the choice is remembered.
+- **To add opening-day photos or student reviews:** search `index.html` for `OPENING_PHOTOS` and `REVIEWS`, upload the photos to `img/` and fill in the arrays. Both sections stay hidden while empty.
+- To show a direct "write a review" link, set `CONFIG.gbpReview` to your Google review link.
