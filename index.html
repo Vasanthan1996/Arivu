@@ -1627,6 +1627,11 @@ a.btn-white{color:#081a4a!important}a.btn-line,a.btn-ghost{color:var(--ink)!impo
 @media (max-width:900px){.bnx-g{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.bnx-g{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.bn{opacity:1;transform:none;transition:none}}
+
+.uae{display:flex;align-items:center;gap:16px;padding:16px 20px;border-radius:18px;background:linear-gradient(90deg,rgba(0,122,61,.18),rgba(255,255,255,.04) 60%);border:1px solid rgba(0,170,90,.45)}
+.uae b{display:block;color:#fff;font:800 17px/1.3 Poppins,sans-serif}.uae span{color:var(--muted);font-size:14.5px}
+.uae-f{flex:none;display:grid;grid-template-columns:12px 30px;grid-template-rows:repeat(3,8px);width:42px;height:24px;border-radius:3px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.uae-f i:nth-child(1){grid-row:1/4;background:#ef3340}.uae-f i:nth-child(2){background:#009739}.uae-f i:nth-child(3){background:#fff}.uae-f i:nth-child(4){background:#000}
 </style>
 </head>
 <body>
@@ -2158,7 +2163,7 @@ const BENEFITS=[["monitor","LMS student portal","Your own login with class recor
 function benefitsMini(){return`<div class="bnm">${BENEFITS.map(([i,t])=>`<span>${I(i)}${t}</span>`).join("")}</div>`}
 function benefitsHTML(){return`<section class="block bnx anim-on" id="benefits"><div class="wrap">
   <div class="bnx-h"><span class="eyebrow">Student benefits</span><h2 class="ch2">Every Arivu student gets more than classes</h2></div>
-  <div class="bnx-g">${BENEFITS.map(([i,t,d],k)=>`<div class="bn" style="--i:${k}"><span class="bn-ic">${I(i)}</span><b>${t}</b><p>${d}</p>${k===1?`<em>First 100 students</em>`:""}</div>`).join("")}</div></div></section>`}
+  <div class="bnx-g">${BENEFITS.map(([i,t,d],k)=>`<div class="bn" style="--i:${k}"><span class="bn-ic">${I(i)}</span><b>${t}</b><p>${d}</p>${k===1?`<em>First 100 students</em>`:""}</div>`).join("")}</div><div class="uae" style="margin-top:16px"><span class="uae-f" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><b>Placement support in India &amp; UAE</b><span>Tie-ups with companies in the UAE are in progress, to open Gulf job opportunities for our students.</span></div></div></div></section>`}
 function feeHTML(c,cls){
   if(!c.fee)return"";const[m,o]=c.fee,off=Math.round((1-o/m)*100);
   return`<div class="${cls||"fee"}"><span class="fee-l">${cls==="cx-fee"?"Program fee":"Fee"}</span><s aria-label="Regular fee ₹${inr(m)}">₹${inr(m)}</s><b aria-label="Offer price ₹${inr(o)}">₹${inr(o)}</b><em>${off}% off</em></div>`;
@@ -2909,7 +2914,7 @@ const STATS=`<div class="stats5">
   <div class="stat reveal" style="--c:#13a36b"><b data-count="100" data-suf="+">100+</b><span>Students placed</span></div>
   <div class="stat reveal" style="--c:#ffb703"><b data-count="4.8" data-dec="1" data-suf=" ★">4.8 ★</b><span>Average learner rating</span></div>
   <div class="stat reveal" style="--c:#ff6a2b"><b data-count="100" data-suf="+">100+</b><span>Placement partners</span></div>
-  <div class="stat reveal" style="--c:#7c4dff"><b data-count="8" data-suf="+ yrs">8+ yrs</b><span>Industry experience</span></div></div>`;
+  <div class="stat reveal" style="--c:#7c4dff"><b data-count="9" data-suf="+ yrs">9+ yrs</b><span>Industry experience</span></div></div>`;
 const FIRST=`<div class="firstband reveal">
   <div class="fb-grid">
     <div>
@@ -3540,7 +3545,7 @@ function pageTrainers(){
 }
 function pagePlacements(){
   return phead("Placements","100% placement support. 100+ students placed.","We stay with you from your first class to your first offer, with interview preparation and referrals to our placement network.")+
-  `<section class="block" style="padding-block:56px 40px"><div class="wrap">${STATS}</div></section>
+  `<section class="block" style="padding-block:56px 40px"><div class="wrap">${STATS}<div class="uae" style="margin-top:22px"><span class="uae-f" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><b>Placement support in India &amp; UAE</b><span>Tie-ups with companies in the UAE are in progress, to open Gulf job opportunities for our students.</span></div></div></div></section>
   <section class="block soft"><div class="wrap"><div class="sechead reveal"><div><span class="eyebrow">Partners</span><h2>Who we work with</h2></div></div>${PARTNERS()}</div></section>
   <section class="block"><div class="wrap">
     <div class="sechead reveal"><div><span class="eyebrow">Placement process</span><h2>How we get you hired</h2></div></div>
