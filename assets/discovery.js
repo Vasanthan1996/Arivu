@@ -110,7 +110,7 @@ function createDiscovery({esc, batches, sched, fmtD, waLink, inr, closeLayer, la
       const msg=`Hi Arivu, could you confirm the ${c.title} batch on ${date} at ${place}, including timing, trainer, fee and available seats?`;
       const details=slot?[t('Scheduled','திட்டமிடப்பட்டது'),slot.time||sched(c,b.kind),slot.trainer,Number.isInteger(slot.seats)?slot.seats+' '+t('seats available','காலியிடங்கள்'):''].filter(Boolean).join(' · '):t('Estimated','மதிப்பீடு')+' · '+sched(c,b.kind);
       return title+`<article><div><b>${esc(c.title)}</b><small>${esc(place)} · ${b.kind} · ${esc(details)}</small></div>
-        <a href="${esc(waLink(msg))}" target="_blank" rel="noopener">${t('Check on WhatsApp','WhatsApp விசாரணை')} ↗</a></article>`;
+        <a href="${esc(waLink(msg))}" target="_blank" rel="noopener">${t('Check on WhatsApp','WhatsApp விசாரணை')} →</a></article>`;
     }).join('');
   }
   // Transparent, local demonstrations. No student data or network inference.
@@ -122,7 +122,7 @@ function createDiscovery({esc, batches, sched, fmtD, waLink, inr, closeLayer, la
     ['monitor','Model monitoring','mlops','monitor','Simulate a production alert when accuracy drops.'],
     ['chat','Course chatbot','genai','chat','Ask a question and inspect how a simple search finds an answer.']
   ];
-  const labCard=([id,title,courseId,ic,desc])=>`<button data-lab="${id}">${icon(ic)}<b>${title} <span>↗︎</span></b><small>${desc}</small></button>`;
+  const labCard=([id,title,courseId,ic,desc])=>`<button data-lab="${id}">${icon(ic)}<b>${title} <span aria-hidden="true">→</span></b><small>${desc}</small></button>`;
   function showcase(){
     return `<section class="ad-showcase"><div class="wrap">${tag('flask',t('Interactive project lab','செயல்திட்ட ஆய்வகம்'))}
       <h2>${t('Try a project before you enrol','சேரும் முன் முயன்று பாருங்கள்')}</h2>

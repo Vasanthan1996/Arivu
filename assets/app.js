@@ -222,7 +222,7 @@ const GALLERY=[
  {k:"g:5",t:"Generative AI for content",s:"AI for digital marketing",c:{track:"dm",img:"ai-creative",pos:"center 30%"}}
 ];
 const state={
-  route:"home",hs:0,courseId:null,track:"all",q:"",unlocked:{},photos:{},fab:false,fabCourse:null,bro:null,mega:false,
+  route:"home",hs:0,courseId:null,track:"all",catalogPage:0,q:"",unlocked:{},photos:{},fab:false,fabCourse:null,bro:null,mega:false,
   token:null,db:null,user:null,ptab:"home",pbatch:null,pdate:null,pq:"",watch:null,certOpen:null,verifyId:""
 };
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -771,7 +771,7 @@ function renderNav(){
   $("#nav").innerHTML=NAV.map(([k,v])=>k==="programs"?`<button class="link" data-act="mega" aria-expanded="${state.mega}" aria-current="${cur===k?"page":"false"}">Programs <span aria-hidden="true">▾</span></button>`:`<button class="link" data-go="${k}" aria-current="${cur===k?"page":"false"}">${v}</button>`).join("")+
     `<button class="btn btn-flame btn-sm navdemo" data-act="enq">Free demo</button>`+
     (u?`<button class="btn btn-navy btn-sm" data-go="portal">${{admin:"Admin panel",faculty:"Faculty portal",student:"My learning"}[u.role]}</button><button class="link" data-act="logout">Log out</button>`:`<button class="btn btn-navy btn-sm" data-go="signin">Log in</button>`);
-  $("#mnav").innerHTML=NAV.map(([k,v])=>`<button data-go="${k}">${v}</button>`).join("")+`<button data-act="enq">Book a free demo</button>`+(u?`<button data-go="portal">${{admin:"Admin panel",faculty:"Faculty portal",student:"My learning"}[u.role]}</button><button data-act="logout">Log out</button>`:`<button data-go="signin">Log in</button>`);
+  $("#mnav").innerHTML=`<button type="button" data-guide aria-haspopup="dialog">Ask Arivu</button>`+NAV.map(([k,v])=>`<button data-go="${k}">${v}</button>`).join("")+`<button data-act="enq">Book a free demo</button>`+(u?`<button data-go="portal">${{admin:"Admin panel",faculty:"Faculty portal",student:"My learning"}[u.role]}</button><button data-act="logout">Log out</button>`:`<button data-go="signin">Log in</button>`);
   $("#megaHost").innerHTML=state.mega?`<div class="mega"><div class="wrap">${Object.entries(TRACKS).map(([k,t])=>`<div><h4 style="--c:${t.color}"><i></i>${t.name}</h4>${COURSES.filter(c=>c.track===k).map(c=>`<button data-course="${c.id}">${esc(c.title)}${c.flag==="First in region"?I("trophy","tiny"):""}<small>${dur(c)}</small></button>`).join("")}</div>`).join("")}</div></div>`:"";
 }
 function renderFab(){
@@ -798,6 +798,30 @@ function renderFooter(){
     (waLink()?`<div class="fc">${I("whatsapp")}<a href="${waLink()}" target="_blank" rel="noopener">Chat on WhatsApp</a></div>`:"")+
     `<div class="fc">${I("star")}<span><a href="${CONFIG.maps}" target="_blank" rel="noopener">Find us on Google</a>${CONFIG.gbpReview?` · <a href="${CONFIG.gbpReview}" target="_blank" rel="noopener">Write a Google review</a>`:""}</span></div>`+
     (CONFIG.udyam?`<div class="fc">${I("shield")}<span><b>MSME (Udyam) registered</b>${esc(CONFIG.udyam)}</span></div>`:"");
+
+  // Keep all footer links accessible, with native disclosure controls on phones.
+  const narrow=matchMedia("(max-width:640px)");
+  const headings=$$("footer .fgrid h4");
+  function layoutFooter(){
+    headings.forEach(title=>{
+      if(narrow.matches){
+        const panel=document.createElement("details"),summary=document.createElement("summary");
+        summary.append(...title.childNodes);
+        title.replaceWith(panel);
+        panel.append(summary);
+        while(panel.nextSibling)panel.append(panel.nextSibling);
+        title._panel=panel;
+      }else if(title._panel){
+        const panel=title._panel;
+        title.append(...panel.firstChild.childNodes);
+        panel.firstChild.remove();
+        panel.replaceWith(title,...panel.childNodes);
+        delete title._panel;
+      }
+    });
+  }
+  layoutFooter();
+  narrow.addEventListener("change",layoutFooter);
 }
 function card(c){
   const t=TRACKS[c.track],tr=c.trainer&&TRAINERS[c.trainer],nb=nextB(c);
@@ -815,9 +839,15 @@ function card(c){
 }
 function filtered(){const q=state.q.trim().toLowerCase();return COURSES.filter(c=>(state.track==="all"||c.track===state.track)&&(!q||(c.title+" "+c.blurb+" "+c.tools.join(" ")+" "+c.modules.map(m=>m[0]+" "+m[2].join(" ")).join(" ")+" "+TRACKS[c.track].out).toLowerCase().includes(q)))}
 function catalogHTML(){
-  const list=state.route==="home"?filtered().slice(0,6):filtered();
+  const matches=filtered(),size=6;
+  const page=state.catalogPage,pages=Math.ceil(matches.length/size);
+  const list=matches.slice(page*size,(page+1)*size);
+  const pager=pages>1?`<nav class="catalog-pages" aria-label="Course pages">
+    ${Array.from({length:pages},(_,i)=>`<button data-catalog-page="${i}" aria-label="Page ${i+1}" ${page===i?'aria-current="page"':''}>${i+1}</button>`).join("")}
+  </nav>`:"";
   return `<div class="ttabs" role="group" aria-label="Filter by track"><button class="ttab" data-track="all" aria-pressed="${state.track==="all"}">All programs</button>${Object.entries(TRACKS).map(([k,t])=>`<button class="ttab" data-track="${k}" aria-pressed="${state.track===k}" style="--c:${t.color}"><i></i>${t.name}</button>`).join("")}</div>
-  ${list.length?`<div class="grid">${list.map(card).join("")}</div>`:`<div class="empty">No program matches “${esc(state.q)}”. Try “MLOps”, “Power BI”, “SEO” or “Supply chain”.</div>`}`;
+  <div class="catalog-header"><span aria-live="polite">${matches.length?`${page*size+1}–${page*size+list.length} / ${matches.length}`:"0"} <span>programs</span></span>${pager}</div>
+  ${list.length?`<div class="grid" tabindex="-1">${list.map(card).join("")}</div>${pager}`:`<div class="empty">No program matches “${esc(state.q)}”. Try “MLOps”, “Power BI”, “SEO” or “Supply chain”.</div>`}`;
 }
 function batchTable(list,limit){
   const rows=list.map(c=>({c,b:nextB(c)})).sort((a,b)=>a.b.t-b.b.t).slice(0,limit||list.length);
@@ -858,7 +888,7 @@ const FIRST=`<div class="firstband reveal">
       <ul class="fb-ticks"><li>100% placement support</li><li>Online &amp; offline sessions</li><li>One-to-one mentor</li><li>Internship with real projects</li></ul>
     </div>
     <div class="fb-cards">
-      ${["aie","mlops","scm"].map((id,i)=>{const c=course(id),d={aie:"Data → models → LLM apps → deploy",mlops:"CI/CD, serving, monitoring, drift",scm:"Forecasting, inventory, logistics, S&OP"}[id];return`<button class="fbc" data-course="${id}" style="--d:${i*.12}s"><img src="/img/${c.img}.webp" alt=""><span><small>${I("trophy")} First in region · ${dur(c)}</small><b>${esc(c.short==="MLOps Engineer"?"MLOps & LLMOps":c.id==="scm"?"Supply Chain Analytics":c.short)}</b><em>${d}</em></span><span class="go">→</span></button>`}).join("")}
+      ${["aie","mlops","scm"].map((id,i)=>{const c=course(id),d={aie:"Data → models → LLM apps → deploy",mlops:"CI/CD, serving, monitoring, drift",scm:"Forecasting, inventory, logistics, S&OP"}[id];return`<button class="fbc" data-course="${id}" style="--d:${i*.12}s"><img src="/img/${c.img}.webp" alt=""><span><small>${I("trophy")} First in region · ${dur(c)}</small><b>${esc(c.short==="MLOps Engineer"?"MLOps & LLMOps":c.id==="scm"?"Supply Chain Analytics":c.short)}</b><em>${d}</em></span><span class="go" aria-hidden="true">→</span></button>`}).join("")}
     </div>
   </div>
   <div class="flow">
@@ -915,7 +945,6 @@ function courseFAQ(c){const lang=c.track==="lang";return[
  ["Do I get a certificate and placement support?",`Yes. You receive the Arivu certificate for ${c.title} after the assessments and ${lang?"final test":"capstone"}, plus ${lang?"interview and career support":"an internship certificate and 100% placement support: resume reviews, mock interviews and referrals to 100+ partners"}.`]
 ]}
 function phead(e,t,s){return`<section class="phead"><div class="wrap"><span class="eyebrow">${e}</span><h1>${t}</h1><p>${s}</p></div></section>`}
-const TOOLS="Python,SQL,TensorFlow,PyTorch,LangChain,LangGraph,MCP,OpenAI API,Claude API,MLflow,Docker,Kubernetes,FastAPI,Airflow,PySpark,Databricks,AWS,Power BI,Tableau,Excel,Google Ads,Meta Ads,GA4".split(",");
 
 /* =====================================================================
    PORTAL: student, faculty and admin logins on the Google Sheet backend
@@ -1383,6 +1412,7 @@ async function doVerify(no){
 
 /* ---------- Pages ---------- */
 let discovery;
+let localizeCatalog=()=>{};
 function pageHome(){
   return `
   <section class="academy" aria-labelledby="academy-title">
@@ -1412,61 +1442,24 @@ function pageHome(){
     ${discovery.actions()}
     <div class="path-head"><h2>Explore career paths</h2><button data-go="programs">All programs →</button></div>
     <div class="become">
-      ${["aie","da","mlops","scm"].map(id=>{const c=course(id);return `<button class="bcard" data-course="${id}"><img src="/img/${c.img}.webp" alt=""><span><small>${dur(c)}</small><b>${esc(c.short)}</b></span><span class="go">↗︎</span></button>`}).join("")}
+      ${["aie","da","mlops","scm"].map(id=>{const c=course(id);return `<button class="bcard" data-course="${id}"><img src="/img/${c.img}.webp" alt=""><span><small>${dur(c)}</small><b>${esc(c.short)}</b></span><span class="go" aria-hidden="true">→</span></button>`}).join("")}
     </div>
   </div>
+  ${employerWall()}
   ${discovery.showcase()}
-  <section class="block" style="padding-block:72px 40px"><div class="wrap">${FEAT()}</div></section>
-  <div class="tools-mq"><div class="in"><span class="lab">Tools you'll master</span><div class="mq"><div class="mq-t">${[...TOOLS,...TOOLS].map(t=>`<span>${t}</span>`).join("")}</div></div></div></div>
-
-  <section class="block" style="padding-block:60px 40px"><div class="wrap">${STATS}</div></section>
-  <section class="block" style="padding-block:40px 80px"><div class="wrap">${FIRST}</div></section>
-
-  <section class="block soft"><div class="wrap">
-    <div class="sechead reveal"><div><span class="eyebrow">Programs</span><h2>Programs built around the jobs that are hiring</h2></div><p>${COURSES.length} programs across eight career tracks, from 5 weeks to 8 months. Each one has live classes, recordings, hands-on labs and a brochure you can download before you decide.</p></div>
-    <div id="catalog">${catalogHTML()}</div><button class="btn btn-navy" data-go="programs" style="margin-top:24px">View all ${COURSES.length} courses →</button>
-  </div></section>
-
-  <section class="block"><div class="wrap">
-    <div class="sechead reveal"><div><span class="eyebrow">Upcoming batches</span><h2>Estimated start dates</h2></div><button class="btn btn-line" data-calendar="">Batch calendar ${ARROW}</button></div>
-    ${batchTable(COURSES,8)}
-    <p class="srcs">Confirm your preferred date, time and available seats with admissions. Every batch is available in the classroom (Puducherry and Villupuram) and live online.</p>
-  </div></section>
-
-  <section class="block soft"><div class="wrap">
-    <div class="sechead reveal"><div><span class="eyebrow">Career tracks</span><h2>Eight paths. Pick yours.</h2></div><button class="btn btn-line" data-go="programs">See all programs ${ARROW}</button></div>
-    <div class="tracks">${Object.entries(TRACKS).map(([k,t])=>`<button class="tt reveal" style="--c:${t.color}" data-track="${k}"><span class="ic">${I(t.ic)}</span><h3>${t.name}</h3><p>${t.out}</p><span class="n">${COURSES.filter(c=>c.track===k).length} programs →</span></button>`).join("")}</div>
-  </div></section>
-
-  <section class="block"><div class="wrap">
-    <div class="sechead reveal center"><div><span class="eyebrow">How you learn</span><h2>From first class to first offer</h2></div></div>
-    <div class="steps">
-      <div class="step reveal"><span class="n">01</span><h3>Learn live</h3><p>Small batches in English and Tamil, classroom or online. Every session is recorded in your dashboard.</p></div>
-      <div class="step reveal"><span class="n">02</span><h3>Build real projects</h3><p>A hands-on lab in every module and a capstone from real problems in manufacturing, supply chain, retail, finance and marketing.</p></div>
-      <div class="step reveal"><span class="n">03</span><h3>Get interview-ready</h3><p>Resume and LinkedIn reviews, technical mock interviews and HR rounds.</p></div>
-      <div class="step reveal"><span class="n">04</span><h3>Get placed</h3><p>Referrals to 100+ placement partners, with support after the course ends.</p></div>
+  <section class="block home-answers"><div class="wrap faqgrid">
+    <div class="home-help">
+      <h2>Frequently asked questions</h2>
+      <p>Need help choosing a course? Talk to a counsellor or try a class for free.</p>
+      <button class="btn btn-navy" data-act="enq">Book a free demo ${ARROW}</button>
+      <nav aria-label="Student resources">
+        <button data-go="placements">Placement support</button>
+        <button data-track="lang">Languages &amp; IELTS</button>
+        <a href="/guides/">Free guides</a>
+      </nav>
     </div>
-  </div></section>
-
-
-  <section class="block"><div class="wrap">
-    <div class="sechead reveal"><div><span class="eyebrow">Partners &amp; placements</span><h2>Training, degrees and placements, together</h2></div><button class="btn btn-line" data-go="placements">Placement details ${ARROW}</button></div>
-    ${PARTNERS()}
-  </div></section>
-
-  <section class="block soft"><div class="wrap">
-    <div class="sechead reveal"><div><span class="eyebrow">Real-world projects</span><h2>Projects you'll build with us</h2></div><p>Every track ends with a portfolio project drawn from real industry problems.</p></div>
-    <div class="gallery">${GALLERY.map((g,i)=>`<figure class="gi g${i} reveal">${pic(g.k,{...g.c,title:g.t})}<figcaption>${esc(g.t)}<small>${esc(g.s)}</small></figcaption></figure>`).join("")}</div>
-  </div></section>
-  <section class="block"><div class="wrap">
-    <div class="sechead reveal"><div><span class="eyebrow">Market outlook</span><h2>The market is hiring for these skills</h2></div></div>
-    ${MARKET}
-  </div></section>
-  <section class="block soft"><div class="wrap faqgrid">
-    <div class="reveal"><span class="eyebrow">Questions</span><h2 class="ch2" style="font-size:clamp(30px,4vw,44px)">Frequently asked questions</h2><p class="cp">Can't find your answer? Book a free demo and talk to a counsellor.</p><button class="btn btn-navy" data-act="enq">Talk to a counsellor ${ARROW}</button></div>
     ${faqHTML(HOME_FAQ)}
-  </div></section>
-  ${CTA}`;
+  </div></section>`;
 }
 function pagePrograms(){
   return phead("Programs",`${COURSES.length} programs for the jobs that are hiring`,"From MLOps and Full-Stack AI to data, supply chain, digital marketing and languages. Every program runs 5 weeks to 8 months, with live classes, recordings, hands-on labs and a downloadable brochure.")+
@@ -1475,10 +1468,11 @@ function pagePrograms(){
     <form class="search" id="psearch" role="search"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search a program, tool or topic" value="${esc(state.q)}" aria-label="Search programs"></form>
     <div id="catalog">${catalogHTML()}</div>
   </div></section>
-  <section class="block"><div class="wrap">
-    <div class="sechead reveal"><div><span class="eyebrow">At a glance</span><h2>Programs and estimated starts</h2></div><p>Weekday and weekend batches start every month. Every batch runs in the classroom and live online.</p></div>
+  <div class="wrap schedule-list"><details>
+    <summary>Programs and estimated starts</summary>
+    <p>Weekday and weekend batches run online and in class. Confirm your start date with admissions.</p>
     ${batchTable(COURSES)}
-  </div></section>${CTA}`;
+  </details></div>${CTA}`;
 }
 function pageTrainers(){
   return phead("Our trainers","Working professionals who teach what they do","Every Arivu trainer works in the field they teach and brings real industry projects into class.")+
@@ -1496,6 +1490,7 @@ function pagePlacements(){
       <div class="step reveal"><span class="n">03</span><h3>Referrals</h3><p>Introductions to roles at our 100+ placement partners.</p></div>
       <div class="step reveal"><span class="n">04</span><h3>After you're hired</h3><p>Support continues for your first months on the job.</p></div>
     </div></div></section>
+  ${employerWall()}
   <section class="block soft"><div class="wrap">
     <div class="sechead reveal"><div><span class="eyebrow">Jobs &amp; salaries</span><h2>Where these skills take you</h2></div></div>
     <div class="bento">
@@ -1511,7 +1506,7 @@ function pagePlacements(){
       <div class="tile t-b reveal"><h3>What data roles pay in India</h3><p style="margin:0;color:var(--muted)">Typical salary ranges by experience, 2026</p>${salarySVG()}
         <div class="legend"><span><i style="background:#ff6a2b"></i>Data Analyst</span><span><i style="background:#1f4ae0"></i>Data Scientist</span></div>
         <div class="src">Sources: <a href="https://futurense.com/blog/data-analytics-salary-in-india" target="_blank" rel="noopener">Futurense</a> · <a href="https://www.analytixlabs.co.in/data-scientist-salary/" target="_blank" rel="noopener">AnalytixLabs</a>. Pay varies by city, company and skills.</div></div>
-    </div></div></section>${CTA}`;
+    </div>${MARKET}</div></section>${CTA}`;
 }
 function pageAbout(){
   return phead("About Arivu","Knowledge that turns into careers","Arivu is a Puducherry and Villupuram training institute run by working professionals, and the first in the region to introduce MLOps, Full-Stack AI and Supply Chain Analytics with real-world projects.")+
@@ -1685,7 +1680,7 @@ function spotlightContent(){
   return `<img class="spot-image" src="${esc(state.photos["h:"+h.key]||"/img/"+h.img+".webp")}" alt="" fetchpriority="high">
     <span class="spot-label"><span>${tamil?"சிறப்புப் படிப்பு":"Featured program"}</span> · ${state.hs+1} / ${HS.length}</span>
     <div class="spot-info">
-      <button data-course="${c.id}">${esc(c.title)} <span aria-hidden="true">↗︎</span></button>
+      <button data-course="${c.id}">${esc(c.title)} <span aria-hidden="true">→</span></button>
       <div>${dur(c)} · <button data-brochure="${c.id}">${tamil?"கையேடு பதிவிறக்கம்":"Download brochure"}</button></div>
     </div>`;
 }
@@ -1719,12 +1714,38 @@ function closeLayer(){$("#layer").innerHTML=""}
 function openBrochure(id){const c=course(id);state.bro=id;$("#layer").innerHTML=state.unlocked[id]?brochure(c):leadModal(c);setTimeout(()=>($("#ln")||$("#layer .xbtn"))?.focus(),0)}
 function openEnq(id){state.fab=true;state.fabCourse=id||null;renderFab();setTimeout(()=>$("#eq-n")?.focus(),0)}
 document.addEventListener("click",e=>{
-  const g=e.target.closest("[data-go]");if(g){closeLayer();state.fab=false;renderFab();return go(g.dataset.go)}
+  const g=e.target.closest("[data-go]");if(g){
+    if(g.dataset.go==="programs"&&state.route!=="course")Object.assign(state,{catalogPage:0,track:"all",q:""});
+    closeLayer();state.fab=false;renderFab();return go(g.dataset.go)
+  }
   const br=e.target.closest("[data-brochure]");if(br)return openBrochure(br.dataset.brochure);
   const en=e.target.closest("[data-enq]");if(en){closeLayer();return openEnq(en.dataset.enq)}
   const j=e.target.closest("[data-jump]");if(j){const s=$("#sec-"+j.dataset.jump);if(s)s.scrollIntoView({behavior:REDUCED?"auto":"smooth",block:"start"});$$(".subnav [data-jump]").forEach(b=>b.setAttribute("aria-current",String(b===j)));return}
   const c=e.target.closest("[data-course]");if(c){closeLayer();return go("course",{courseId:c.dataset.course})}
-  const tr=e.target.closest("[data-track]");if(tr){state.track=tr.dataset.track;state.q="";if(state.route==="home"&&tr.classList.contains("ttab")){$("#catalog").innerHTML=catalogHTML();return}if(state.route!=="programs")go("programs");else{$("#catalog").innerHTML=catalogHTML();afterRender()}return}
+  const pg=e.target.closest("[data-catalog-page]");
+  if(pg){
+    state.catalogPage=Number(pg.dataset.catalogPage);
+    $("#catalog").innerHTML=catalogHTML();
+    localizeCatalog();
+    const grid=$("#catalog .grid");
+    grid.focus({preventScroll:true});
+    grid.scrollIntoView({block:"start",behavior:REDUCED?"instant":"smooth"});
+    return;
+  }
+  const tr=e.target.closest("[data-track]");
+  if(tr){
+    Object.assign(state,{track:tr.dataset.track,q:"",catalogPage:0});
+    if(state.route!=="programs")go("programs");
+    else{
+      $("#q").value="";
+      $("#catalog").innerHTML=catalogHTML();
+      afterRender();
+      const active=$(".ttab[aria-pressed=true]");
+      active.focus({preventScroll:true});
+      if(!tr.classList.contains("ttab"))active.scrollIntoView({block:"center"});
+    }
+    return;
+  }
   const hb=e.target.closest("[data-hs]");if(hb){const v=hb.dataset.hs;return setHS(v==="prev"?state.hs-1:v==="next"?state.hs+1:+v)}
   const tab=e.target.closest("[data-tab]");if(tab){state.ptab=tab.dataset.tab;state.watch=null;state.pq="";render();window.scrollTo(0,0);return}
   const gt=e.target.closest("[data-goto]");if(gt){state.ptab=gt.dataset.goto;if(gt.dataset.batch)state.pbatch=gt.dataset.batch;state.pq="";render();window.scrollTo(0,0);return}
@@ -1754,7 +1775,7 @@ document.addEventListener("keydown",e=>{
   if((e.key==="Enter"||e.key===" ")&&e.target.matches(".banner[data-course]")){e.preventDefault();go("course",{courseId:e.target.dataset.course})}
 });
 document.addEventListener("input",e=>{
-  if(e.target.id==="q"){state.q=e.target.value;$("#catalog").innerHTML=catalogHTML()}
+  if(e.target.id==="q"){state.q=e.target.value;state.catalogPage=0;$("#catalog").innerHTML=catalogHTML();localizeCatalog()}
   if(e.target.matches("[data-pq]")){state.pq=e.target.value;rerender();const el=$("[data-pq]");if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}}
 });
 document.addEventListener("change",e=>{
@@ -1971,6 +1992,7 @@ function v13After(){
 /* ===== Arivu Bot: a guide robot that watches the pointer, reacts to scrolling and clicks, and helps visitors act ===== */
 (function(){
   const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const smallScreen=matchMedia("(max-width:960px)");
   const bot=document.createElement("div");bot.id="bot";
   bot.innerHTML=`
   <div class="bot-say" aria-hidden="true"><span></span></div>
@@ -2024,7 +2046,7 @@ function v13After(){
   let px=innerWidth/2,py=innerHeight/2,ex=0,ey=0,hr=0,tilt=0,lastY=scrollY,vel=0,fl=1;
   addEventListener("pointermove",e=>{px=e.clientX;py=e.clientY},{passive:true});
   function loop(){
-    if(bot.classList.contains("over-intro")&&panel.hidden){requestAnimationFrame(loop);return}
+    if((smallScreen.matches||bot.classList.contains("over-intro"))&&panel.hidden){requestAnimationFrame(loop);return}
     const r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.35,dx=px-cx,dy=py-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/260);
     ex+=((dx/d)*7*k-ex)*.14;ey+=((dy/d)*5*k-ey)*.14;hr+=(Math.max(-10,Math.min(10,dx/50))-hr)*.08;
     const v=scrollY-lastY;lastY=scrollY;vel+=(v-vel)*.2;tilt+=(Math.max(-16,Math.min(16,vel*.9))-tilt)*.12;fl+=((1+Math.min(1.6,Math.abs(vel)/14))-fl)*.15;
@@ -2046,7 +2068,7 @@ function v13After(){
     if(p<.9)atEnd=false;
   },{passive:true});
   /* ---- section-aware tips ---- */
-  const TIPS=[[".feats","tip-feats","Every program includes all eight of these."],[".firstband","tip-first","We were the first here to teach MLOps and Full-Stack AI."],["#catalog","tip-cat","18 programs here. Tap me and I'll find the right one for you."],
+  const TIPS=[[".feats","tip-feats","Every program includes all eight of these."],[".firstband","tip-first","We were the first here to teach MLOps and Full-Stack AI."],["#catalog","tip-cat",COURSES.length+" programs here. Tap me and I'll find the right one for you."],
     [".btable","tip-bat","New batches start every month, weekday or weekend."],[".tracks","tip-trk","Eight career paths. Which one is yours?"],[".trs","tip-trs","Our trainers work in industry and teach what they do."],
     [".partners","tip-par","100+ companies hire from our placement network."],[".gallery","tip-gal","You'll build projects like these."],[".faqgrid","tip-faq","Still have questions? Tap me and call us."],
     [".bento","tip-sal","These are real salary ranges for data roles in India."],[".contact","tip-con","Send a message, or tap me to call right now."],[".tamilbig","tip-tam","அறிவு means knowledge. That's my name too!"]];
@@ -2092,14 +2114,23 @@ function v13After(){
         <div class="bp-row"><button class="btn btn-flame btn-sm" data-bot="go" data-course="${c.id}">Open program</button><button class="btn btn-line btn-sm" data-bot="go" data-brochure="${c.id}">Syllabus</button></div></div><button class="bp-back" data-bot="find">← Try again</button>`;mood("happy",1600)}
     const f=panel.querySelector("button:not(.bp-x),a");if(f)setTimeout(()=>f.focus(),30);
   }
-  function open(){panel.hidden=false;btn.setAttribute("aria-expanded","true");say.classList.remove("on");bot.classList.add("open");view("menu");mood("wave",1500)}
-  function close(){panel.hidden=true;btn.setAttribute("aria-expanded","false");bot.classList.remove("open")}
+  function open(){panel.hidden=false;btn.setAttribute("aria-expanded","true");say.classList.remove("on");bot.classList.add("in","open");view("menu");mood("wave",1500)}
+  function close(){panel.hidden=true;btn.setAttribute("aria-expanded","false");bot.classList.remove("open");if(smallScreen.matches&&panel.contains(document.activeElement))$(".menu-btn").focus({preventScroll:true})}
   btn.addEventListener("click",()=>{panel.hidden?open():close()});
+  $("#mnav").addEventListener("click",e=>{
+    if(!e.target.closest("[data-guide]"))return;
+    e.stopPropagation();
+    $("#mnav").hidden=true;
+    $(".menu-btn").setAttribute("aria-expanded","false");
+    state.fab=false;renderFab();
+    open();
+    $b(".bp-x").focus();
+  });
   panel.addEventListener("click",e=>{const a=e.target.closest("[data-bot],a");if(!a)return;const k=a.dataset.bot;
     if(k==="find"||k==="menu")return view(k);if(k==="lvl")return view("lvl",a.dataset.k);if(k==="rec")return view("rec",[a.dataset.k,a.dataset.l]);
     if(k==="top"){close();mood("flip",900);return window.scrollTo({top:0,behavior:RM?"auto":"smooth"})}
     close()});
-  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){close();btn.focus()}});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden){close();if(!smallScreen.matches)btn.focus()}});
   /* hover and long idle */
   btn.addEventListener("pointerenter",()=>{mood("happy",900);if(panel.hidden)once("hover","Tap me! I can find your course or book a demo.")});
   let idleT;const idle=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{mood("wave",1600);speak("Still deciding? Tell me your goal and I'll suggest a program.")},45000)};
@@ -2118,7 +2149,7 @@ function v13After(){
 })();
 
 /* ===== Admission bar with two animated mascots (Nila the owl, Kutti the elephant),
-   Tools covered grid, Get placed company wall, Demand & salary cards ===== */
+   Course tools, employer directory and salary cards ===== */
 /* Data lives inside functions: this file is concatenated after v13.js, whose first render() runs before
    these lines execute, so only hoisted function declarations are safe to use from pageCourse. */
 function demandFor(c){
@@ -2150,7 +2181,7 @@ function companiesFor(track){
     da:[...BIG4,...AN.slice(0,4),...BFSI,...IT.slice(0,6),"Amazon","Flipkart"],
     de:[...PROD.slice(0,5),...IT.slice(0,8),"Tiger Analytics","LatentView",...BIG4.slice(0,2)],
     scm:["Amazon","Flipkart","DHL","Maersk","Blue Dart","Delhivery","Hyundai","Ashok Leyland","TVS Motor","Hindustan Unilever","ITC","Asian Paints","Reliance Retail","Tata Steel","Saint-Gobain","Accenture","Deloitte","Cognizant"],
-    dm:["Zoho","Freshworks","Dentsu","GroupM","Ogilvy","Swiggy","Zomato","Nykaa","Myntra","Amazon","Flipkart","Accenture Song","WPP","Publicis","Infosys","TCS","Wipro","Reliance Retail"]
+    dm:["Zoho","Freshworks","Dentsu","GroupM","Ogilvy","Swiggy","Zomato","Nykaa","Myntra","Amazon","Flipkart","Accenture","WPP","Publicis","Infosys","TCS","Wipro","Reliance Retail"]
   };
   return L[track]||L.ds;
 }
@@ -2164,12 +2195,156 @@ function toolsGrid(c){
     <div class="tlg">${c.tools.map((x,i)=>`<div class="tl" style="--h:${hueOf(x)};--i:${i}"><span class="tl-m">${esc(mono(x))}</span><b>${esc(x)}</b></div>`).join("")}</div></div>`;
 }
 
-/* ---------- Company wall: three rows, alternating directions ---------- */
-function companyWall(list,label){
-  const rows=[0,1,2].map(r=>list.filter((_,i)=>i%3===r));
-  const tile=n=>`<span class="co" style="--h:${hueOf(n)}"><i>${esc(mono(n))}</i>${esc(n)}</span>`;
-  return`<div class="cw" role="group" aria-label="${esc(label)}"><ul class="sr-only">${list.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>${rows.map((r,i)=>{const set=[...r,...r,...r].map(tile).join("");return`<div class="cw-row" aria-hidden="true"><div class="cw-t ${i%2?"rev":""}" style="--s:${34+i*8}s">${set}${set}</div></div>`}).join("")}</div>`;
+// Company marks are served from the site. See company-logos/SOURCES.md.
+const employerAssets={
+  "Accenture": "accenture.svg",
+  "Amazon": "amazon.svg",
+  "American Express": "americanexpress.svg",
+  "Ashok Leyland": "ashokleyland.svg",
+  "Asian Paints": "asianpaints.svg",
+  "Blue Dart": "bluedart.svg",
+  "Capgemini": "capgemini.svg",
+  "Cognizant": "cognizant.svg",
+  "DHL": "dhl.svg",
+  "Delhivery": "delhivery.svg",
+  "Deloitte": "deloitte.svg",
+  "Dentsu": "dentsu.svg",
+  "EY": "ey.svg",
+  "Flipkart": "flipkart.png",
+  "Fractal": "fractal.png",
+  "Freshworks": "freshworks.svg",
+  "Goldman Sachs": "goldmansachs.svg",
+  "Google": "google.svg",
+  "GroupM": "groupm.png",
+  "HCLTech": "hcltech.svg",
+  "HDFC Bank": "hdfcbank.svg",
+  "Hindustan Unilever": "hindustanunilever.svg",
+  "Hyundai": "hyundai.svg",
+  "IBM": "ibm.svg",
+  "ICICI Bank": "icicibank.svg",
+  "ITC": "itc.svg",
+  "Infosys": "infosys.svg",
+  "JPMorgan Chase": "jpmorganchase.svg",
+  "KPMG": "kpmg.svg",
+  "LTIMindtree": "ltimindtree.svg",
+  "LatentView": "latentview.svg",
+  "Maersk": "maersk.svg",
+  "Microsoft": "microsoft.svg",
+  "Mu Sigma": "musigma.webp",
+  "Myntra": "myntra.svg",
+  "Nykaa": "nykaa.svg",
+  "Ogilvy": "ogilvy.svg",
+  "Oracle": "oracle.svg",
+  "PayPal": "paypal.svg",
+  "Publicis": "publicis.svg",
+  "PwC": "pwc.svg",
+  "Reliance Retail": "relianceretail.svg",
+  "Saint-Gobain": "saintgobain.svg",
+  "Swiggy": "swiggy.svg",
+  "TCS": "tcs.svg",
+  "TVS Motor": "tvsmotor.svg",
+  "Tata Steel": "tatasteel.svg",
+  "Tech Mahindra": "techmahindra.svg",
+  "Tiger Analytics": "tigeranalytics.svg",
+  "Tredence": "tredence.png",
+  "WPP": "wpp.svg",
+  "Walmart Global Tech": "walmartglobaltech.svg",
+  "Wipro": "wipro.svg",
+  "Zoho": "zoho.svg",
+  "Zomato": "zomato.png"
+};
+const employerTracks=['genai','ds','ops','da','de','scm','dm'];
+const employerNames=[...new Set(employerTracks.flatMap(companiesFor))].sort((a,b)=>a.localeCompare(b,'en'));
+const featuredEmployers=['Google','Microsoft','Infosys','Amazon','Accenture','Zoho','TCS','IBM','Deloitte','Capgemini'];
+const listEmployers=key=>key==='all'?employerNames:companiesFor(key);
+function employerOptions(key){
+  return ['all',...employerTracks].map(id=>`<option value="${id}" ${id===key?'selected':''}>${id==='all'?'All career tracks':esc(TRACKS[id].name)}</option>`).join('');
 }
+const employerTitles={
+  'GroupM':'WPP Media (formerly GroupM)',
+  'LTIMindtree':'LTM (formerly LTIMindtree)',
+  'Accenture':'Accenture (including Accenture Song)'
+};
+function employerMark(name,caption=false){
+  const title=employerTitles[name]||name;
+  const file=employerAssets[name];
+  const image=file?`<img src="/company-logos/${file}" alt="${caption?'':esc(title)}" loading="lazy" decoding="async">`:'';
+  return `<li class="employer-mark" title="${esc(title)}" data-logo="${file?.split('.')[0]||''}">${image}<span ${image&&!caption?'hidden':''}>${esc(title)}</span></li>`;
+}
+document.addEventListener('error',e=>{
+  if(!e.target.matches?.('.employer-mark img'))return;
+  e.target.nextElementSibling.hidden=false;
+  e.target.remove();
+},true);
+function employerGrid(key){
+  const names=key==='all'?featuredEmployers:companiesFor(key).slice(0,10);
+  return names.map(n=>employerMark(n)).join('');
+}
+function employerWall(track='all'){
+  const isCourse=track!=='all';
+  return `<section class="employers ${isCourse?'course-employers':'homewall'}" aria-label="Industry examples" data-employers="${track}">
+    <div class="${isCourse?'':'wrap'}">
+      <div class="employer-heading">
+        <div><span class="employer-label">Explore careers</span>
+          <h2>${isCourse?'Companies to explore':'Where your skills can take you'}</h2>
+        </div>
+        ${isCourse?'':`<label class="employer-filter"><span class="sr">Filter companies by track</span><select data-employer-track>${employerOptions(track)}</select></label>`}
+      </div>
+      <ul class="employer-grid" aria-label="Company logos" aria-live="polite">${employerGrid(track)}</ul>
+      <div class="employer-foot">
+        <p>These companies are industry examples. Listings do not imply open roles or a placement partnership.</p>
+        <button type="button" data-directory><span>View all companies</span> <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>`;
+}
+function showEmployerDirectory(key){
+  const ta=document.documentElement.lang==='ta';
+  const dlg=document.createElement('dialog');
+  dlg.className='discovery-modal employer-directory';
+  dlg.setAttribute('aria-labelledby','employer-title');
+  dlg.innerHTML=`<header><h2 id="employer-title">${ta?'நிறுவனங்கள்':'Explore companies'}</h2>
+    <button class="ad-close" aria-label="Close" type="button">×</button></header>
+    <div class="directory-tools">
+      <input type="search" aria-label="Search by company name" placeholder="${ta?'நிறுவனத்தைத் தேடுங்கள்':'Search by company name'}">
+      <select aria-label="Filter companies by track">${employerOptions(key)}</select>
+    </div><p class="directory-count" aria-live="polite"></p>
+    <div class="ad-body" tabindex="0"><ul class="employer-grid"></ul>
+      <p class="ad-note">${ta?'இவை துறை சார்ந்த உதாரணங்கள் மட்டுமே.':'These examples do not indicate a current opening or a partnership with Arivu.'}</p>
+    </div>`;
+  const search=dlg.querySelector('input'),filter=dlg.querySelector('select'),results=dlg.querySelector('ul');
+  function refresh(){
+    const clean=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+    const term=clean(search.value),hits=listEmployers(filter.value).filter(n=>clean(employerTitles[n]||n).includes(term));
+    results.innerHTML=hits.map(n=>employerMark(n,true)).join('');
+    dlg.querySelector('.directory-count').textContent=hits.length?(ta?hits.length+' நிறுவனங்கள்':hits.length+(hits.length===1?' company':' companies')):(ta?'வேறு பெயரை முயற்சிக்கவும்.':'No matches. Try another name or select all career tracks.');
+    dlg.querySelector('.ad-body').scrollTop=0;
+  }
+  if(ta){
+    filter.options[0].textContent='எல்லா துறைகளும்';
+    dlg.querySelector('.ad-close').setAttribute('aria-label','மூடு');
+    search.setAttribute('aria-label',search.placeholder);
+    filter.setAttribute('aria-label','துறையைத் தேர்வு செய்யவும்');
+  }
+  const close=()=>dlg.close();
+  dlg.querySelector('.ad-close').onclick=close;
+  dlg.onclick=e=>{if(e.target===dlg)close()};
+  search.oninput=filter.onchange=refresh;
+  dlg.onclose=()=>{dlg.remove();removeEventListener('popstate',close)};
+  addEventListener('popstate',close);
+  search.autofocus=matchMedia("(pointer:fine) and (min-width:681px)").matches;
+  document.body.append(dlg);refresh();dlg.showModal();
+}
+document.addEventListener('change',e=>{
+  if(!e.target.matches('[data-employer-track]'))return;
+  const region=e.target.closest('[data-employers]');
+  region.dataset.employers=e.target.value;
+  region.querySelector('ul').innerHTML=employerGrid(e.target.value);
+});
+document.addEventListener('click',e=>{
+  const button=e.target.closest('[data-directory]');
+  if(button)showEmployerDirectory(button.closest('[data-employers]').dataset.employers);
+});
 
 /* ---------- Demand & salary ---------- */
 function _mid(a){return a?(a[0]+a[1])/2:null}
@@ -2189,22 +2364,18 @@ function salaryCurve(d){
 }
 function careersHTML(c){
   const d=demandFor(c);if(!d)return"";
-  const co=companiesFor(c.track),t=TRACKS[c.track];
+  const t=TRACKS[c.track];
   const lad=[[d.loLab||"Fresher · 0–2 yrs",d.lo],[d.avg?(d.avgNote?"Average pay":"Average · mid-level"):"",d.avg],[d.hiLab||"Senior",d.hi]].filter(r=>r[1]);
   const mx=d.hi[1];
   return`<span class="eyebrow">Demand &amp; salary</span><h2 class="ch2">What a ${esc(d.role)} earns in India</h2>
   <div class="dmx anim-on">
     <div class="dm-card"><div class="dm-h"><span class="dm-ic">${I("chart")}</span><div><b>Annual salary</b><small>${esc(d.role)} · ₹ lakh per year</small></div></div>${salaryCurve(d)}</div>
-    <div class="dm-card"><div class="dm-h"><span class="dm-ic">${I("building")}</span><div><b>Hiring companies</b><small>Examples in India</small></div></div>
-      <div class="dm-co">${co.slice(0,9).map((n,i)=>`<span style="--h:${hueOf(n)};--i:${i}"><i>${esc(mono(n))}</i>${esc(n)}</span>`).join("")}</div></div>
     <div class="dm-card"><div class="dm-h"><span class="dm-ic">${I("level")}</span><div><b>Career ladder</b><small>Pay grows with experience</small></div></div>
       <div class="dm-lad">${lad.map((r,i)=>`<div class="dl" style="--w:${Math.max(14,Math.round(r[1][1]/mx*100))}%;--i:${i}"><div><span>${esc(r[0])}</span><b>${_rng(r[1])}</b></div><i><em></em></i></div>`).join("")}</div>
       <p class="dm-roles">${I("briefcase")} ${t.out}</p></div>
   </div>
   <p class="srcs">Source: <a href="${d.src[1]}" target="_blank" rel="noopener">${esc(d.src[0])}</a>. Market figures for India; pay varies by city, company and skills. These are not placement or salary guarantees.</p>
-  <div class="getp"><span class="getp-n">${I("briefcase")}</span><div><span class="eyebrow">Get placed</span><h2 class="ch2">Companies hiring for these roles</h2></div></div>
-  ${companyWall(co,"Companies that hire "+d.role+"s in India")}
-  <p class="srcs">Examples of companies that hire for these roles in India. This is an industry list, not a list of Arivu placement partners. Our placement team refers you to 100+ partner companies.</p>`;
+  ${employerWall(c.track)}`;
 }
 
 /* ---------- Mascots ---------- */
@@ -2309,11 +2480,7 @@ function admBar(c){
   let greeted=false;
   const prev=afterRender;
   afterRender=function(){prev();
-    if(state.route==="home"&&!$(".adm")){const at=$(".ad-showcase");if(at)at.insertAdjacentHTML("afterend",admBar(null))}
     if(state.route==="course"&&!$(".adm")){const h=$(".cx-hero");if(h)h.insertAdjacentHTML("afterend",admBar(course(state.courseId)))}
-    if(state.route==="home"&&!$(".homewall")){const s=$$("section.block").find(x=>{const e=x.querySelector(".eyebrow");return e&&/Partners/.test(e.textContent)});
-      if(s){const all=[...new Set(["genai","ds","da","de","scm","dm"].flatMap(companiesFor))].slice(0,36);
-        s.insertAdjacentHTML("beforebegin",`<section class="block homewall"><div class="wrap"><div class="getp"><span class="getp-n">${I("briefcase")}</span><div><span class="eyebrow">Get placed</span><h2 class="ch2" style="margin:0">Companies hiring for these skills</h2></div></div>${companyWall(all,"Companies that hire for data, AI, supply chain and marketing roles in India")}<p class="srcs">Examples of companies that hire for these roles in India. This is an industry list, not a list of Arivu placement partners.</p></div></section>`)}}
     $$(".anim-on:not(.on)").forEach(x=>RM?x.classList.add("on"):io.observe(x));
     if(!greeted&&$(".adm")){greeted=true;setTimeout(()=>{const o=$(".masc.owl");if(o&&!RM)say(o,LINES.owl()[0])},2200)}
   };
@@ -2343,8 +2510,8 @@ function openingHTML(){
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("on");io.unobserve(en.target)}}),{threshold:0,rootMargin:"0px 0px -12% 0px"});
   const prev=afterRender;
   afterRender=function(){prev();
-    if(state.route==="home"&&!$(".gopen")){const h=openingHTML(),at=$(".gallery")?.closest("section")||$(".academy");if(h&&at){at.insertAdjacentHTML("afterend",h);io.observe($(".gopen"))}}
-    if(state.route==="home"&&!$(".bnx")){const at=$(".adm")||$(".academy");if(at){at.insertAdjacentHTML("afterend",benefitsHTML());io.observe($(".bnx"))}}
+    if(state.route==="contact"&&!$(".gopen")){const h=openingHTML(),at=$("#app .phead");if(h&&at){at.insertAdjacentHTML("afterend",h);io.observe($(".gopen"))}}
+    if(state.route==="about"&&!$(".bnx")){const at=$(".about-grid")?.closest("section");if(at){at.insertAdjacentHTML("afterend",benefitsHTML());io.observe($(".bnx"))}}
   };
 })();
 
@@ -2360,13 +2527,6 @@ const MF={fz:"/img/maarifa-fawziah.webp",fb:"/img/maarifa-farida.webp"};
 const LANGIDS=["eng","ielts","pte","celpip","fr","ger","hin"];
 const sec=(inner,soft,cls="")=>`<section class="block${soft?" soft":""} ${cls}"><div class="wrap">${inner}</div></section>`;
 const head2=(eb,h,right="")=>`<div class="sechead"><div><span class="eyebrow">${eb}</span><h2>${h}</h2></div>${right}</div>`;
-
-function tcBand(){return`<div class="tc-band">
-  <div><span class="eyebrow">Tech skills + communication</span><h2>AI skills + English that <em>gets you hired</em>, in India &amp; UAE</h2>
-  <p>Employers want people who can build with data and AI <b>and</b> explain their work clearly. At Arivu you can learn both under one roof: AI, data science and analytics, plus Spoken English, IELTS and foreign languages with our partner Maarifa Coaching Centre.</p>
-  <div class="tc-btns"><button class="btn btn-flame" data-qz="1">${I("target")} Find my course in 1 minute</button><button class="btn btn-line" data-go="uae">${I("globe")} Careers in the UAE</button></div></div>
-  <div class="tc-mix"><div class="tc-col"><h4>Tech skills</h4><span>AI &amp; Generative AI</span><span>Data Science &amp; ML</span><span>Data Analytics &amp; Power BI</span><span>Cloud, MLOps &amp; DevOps</span></div>
-  <div class="tc-plus">+</div><div class="tc-col o"><h4>Communication</h4><span>Spoken English &amp; interviews</span><span>IELTS · PTE · TOEFL</span><span>French · German · Hindi</span><span>Presentations in every course</span></div></div></div>`}
 
 function maarifaHTML(compact){
   const LBL={eng:"Spoken English"};const pills=LANGIDS.map(id=>{const c=course(id);return c?`<button data-course="${id}">${esc(LBL[id]||c.short)}</button>`:""}).join("");
@@ -2547,6 +2707,17 @@ const TAB={aie:"Python, மெஷின் லேர்னிங், LLM, RAG, A
  fr:"அடிப்படையிலிருந்து அன்றாட உரையாடல் வரை பிரெஞ்சு, DELF A1, A2 தேர்வுத் தயாரிப்புடன்.",
  ger:"வெளிநாட்டுப் படிப்பு மற்றும் வேலைக்கான ஜெர்மன், Goethe A1, A2 தேர்வுத் தயாரிப்புடன்.",
  hin:"தேவநாகரி எழுத்து முதல் அன்றாட உரையாடல் வரை ஹிந்தி கற்றுக்கொள்ளுங்கள்."};
+Object.assign(TAD,{
+  "All career tracks": "எல்லா துறைகளும்",
+  "Explore careers": "வேலை வாய்ப்புகள்",
+  "Where your skills can take you": "உங்கள் திறன்களுக்கான வேலைவாய்ப்புகள்",
+  "Companies to explore": "நீங்கள் அறிய வேண்டிய நிறுவனங்கள்",
+  "View all companies": "அனைத்து நிறுவனங்களையும் காண்க",
+  "Filter companies by track": "துறையைத் தேர்வு செய்யவும்",
+  "These companies are industry examples. Listings do not imply open roles or a placement partnership.": "இவை துறை சார்ந்த உதாரணங்கள் மட்டுமே. இப்பட்டியல் தற்போதைய காலிப் பணியிடங்களையோ வேலைவாய்ப்புக் கூட்டாண்மையையோ குறிக்கவில்லை.",
+  "Need help choosing a course? Talk to a counsellor or try a class for free.": "படிப்பைத் தேர்வு செய்ய உதவி வேண்டுமா? ஆலோசகருடன் பேசுங்கள் அல்லது இலவச வகுப்பில் கலந்துகொள்ளுங்கள்."
+});
+Object.assign(TAD,{"Ask Arivu":"அறிவிடம் கேளுங்கள்","programs":"படிப்புகள்","Programs and estimated starts":"படிப்புகளும் தொடங்கும் தேதிகளும்","Placement support":"வேலைவாய்ப்பு உதவி","Free guides":"இலவச வழிகாட்டிகள்"});
 const orig=new Map();
 function taWalk(on){
   if(!on){orig.forEach((v,n)=>{if(n.isConnected)n.nodeValue=v});orig.clear();return}
@@ -2561,6 +2732,7 @@ function taWalk(on){
   document.documentElement.lang="ta";}
 function applyTA(){if(TA){taWalk(true)}else document.documentElement.lang="en"}
 
+localizeCatalog=applyTA;
 const _rn=renderNav;
 renderNav=function(){_rn();const nav=$("#nav");if(nav&&!nav.querySelector(".langsw"))nav.insertAdjacentHTML("afterbegin",`<button class="link langsw" data-ta="1" aria-pressed="${TA}" title="${TA?"Switch to English":"தமிழில் பார்க்க"}">${TA?"English":"தமிழ்"}</button>`);
   const m=$("#mnav");if(m&&!m.querySelector(".langsw"))m.insertAdjacentHTML("afterbegin",`<button class="langsw" data-ta="1">${TA?"English":"தமிழில் பார்க்க"}</button>`)};
@@ -2580,10 +2752,14 @@ function showStories(){
 }
 const prev=afterRender;
 afterRender=function(){prev();const r=state.route;
-  if(r==="home"&&!$(".tc-sec")){const at=$(".bnx")||$(".gopen")||$(".academy");if(at)at.insertAdjacentHTML("afterend",sec(tcBand(),0,"tc-sec"))}
-  if(r==="home"&&!$(".mf-sec")){const s=$$("section.block").find(x=>{const e=x.querySelector(".eyebrow");return e&&/Career tracks/.test(e.textContent)});
-    const html=sec(maarifaHTML(),1,"mf-sec")+sec(quizCTA(),0,"qz-sec");if(s)s.insertAdjacentHTML("afterend",html)}
-  if(r==="home"&&!$(".rv-sec")){const f=$(".faqgrid")?.closest("section");if(f){f.insertAdjacentHTML("beforebegin",(OPENING_PHOTOS.length?sec(openingGallery(),0,"og-sec"):"")+sec(guidesHTML(),0,"gd-sec")+sec(reviewHTML(),1,"rv-sec"))}}
+  if(r==="programs"){
+    $(".mf-sec")?.remove();
+    if(state.track==="lang")$(".schedule-list")?.insertAdjacentHTML("beforebegin",sec(maarifaHTML(),1,"mf-sec"));
+  }
+  if(r==="home"&&(OPENING_PHOTOS.length||REVIEWS.length)){
+    const f=$(".faqgrid")?.closest("section");
+    f?.insertAdjacentHTML("beforebegin",(OPENING_PHOTOS.length?sec(openingGallery(),0,"og-sec"):"")+(REVIEWS.length?sec(reviewHTML(),1,"rv-sec"):""));
+  }
   if(r==="course"){const c=course(state.courseId);
     if(c&&c.fee&&!$(".emi")){const b=$(".cx-hero .bnm")||$(".bnm");if(b)b.insertAdjacentHTML("afterend",emiHTML(c))}
     if(c&&c.partner&&!$(".pbadge")){const b=$(".cx-hero .bnm")||$(".bnm");if(b)b.insertAdjacentHTML("afterend",`<div class="pbadge"><img src="${MF.fz}" alt=""><span>Taught with our language partner <b>Maarifa Coaching Centre</b>, led by Fawziah Ubayathulla (16+ years teaching in the UAE).</span></div>`)}}
