@@ -1633,6 +1633,86 @@ a.btn-white{color:#081a4a!important}a.btn-line,a.btn-ghost{color:var(--ink)!impo
 .uae-f{flex:none;display:grid;grid-template-columns:12px 30px;grid-template-rows:repeat(3,8px);width:42px;height:24px;border-radius:3px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 .uae-f i:nth-child(1){grid-row:1/4;background:#ef3340}.uae-f i:nth-child(2){background:#009739}.uae-f i:nth-child(3){background:#fff}.uae-f i:nth-child(4){background:#000}
 </style>
+<style>
+/* Admissions and program discovery */
+@media(max-width:365px){
+  .topbar .wrap{gap:6px;padding-inline:10px}
+  .logo-txt small{font-size:8px;letter-spacing:.09em}
+  #dock>*{font-size:9px;min-width:0}
+  .academy-actions button{flex-basis:125px;font-size:13px}
+}
+html{overflow-x:clip}
+.spot-info>button span,.paths .go{font-family:Arial,sans-serif}
+#bot.over-intro:not(.open){visibility:hidden}
+#bot:not(.open) .bot-btn{scale:.72;transform-origin:right bottom}
+#bot:not(.open) .bot-say{display:none}
+@media(max-width:760px){.spot-content:after{background:linear-gradient(transparent 5%,#0613388c 44%,#061338 95%)!important}}
+body{margin:0;background:#07132f}
+.claim{display:none}
+.offer{background:#0c2048}
+.offer .chipbtn,.offer .callnow,.topbar .nav .link,.topbar .btn,.btn-flame{clip-path:none;border-radius:10px}
+.offer .chipbtn,.topbar .navdemo,.btn-flame:not(.armed){background:#294fe1;color:white}
+.offer [data-act=enq]{display:none}
+.topbar,.topbar.scrolled{width:100%;top:0;margin:0;border-radius:0;background:#091733;border:0;box-shadow:none}
+.academy{isolation:isolate;position:relative;overflow:hidden;color:#0b1c46;background:radial-gradient(ellipse at 92% 90%,#d7d1ff,transparent 44%),linear-gradient(110deg,#fff 15%,#eff5ff 60%,#daecff);color-scheme:light}
+.academy:before{content:"";position:absolute;inset:0;background:radial-gradient(#355eef35 1px,transparent 1.4px) 0 0/19px 19px;mask-image:linear-gradient(90deg,transparent 40%,black);z-index:-1}
+.academy-grid{display:grid;grid-template-columns:1.06fr 1fr;gap:5%;align-items:center;padding-block:clamp(45px,5vw,88px)}
+.academy-location,.spot-label{display:inline-flex;align-items:center;gap:9px;font-weight:800;letter-spacing:.09em;font-size:12px;text-transform:uppercase;color:#2646a7}
+.academy-location:before,.spot-label:before{content:"";width:8px;height:8px;border-radius:50%;background:#ff692b;box-shadow:0 0 0 4px #ff692b1a}
+.academy h1{font:800 clamp(40px,4.45vw,70px)/1.1 var(--f-head);letter-spacing:-.047em;margin:19px 0;color:#091b46;text-wrap:balance}
+.academy h1 span{display:block;color:#244de4;background:linear-gradient(105deg,#1752e9 12%,#6541d9);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.academy p{max-width:47ch;font-size:clamp(17px,1.35vw,20px);line-height:1.62;color:#415274;margin:0}
+.academy button,.path-head button{font:inherit;font-weight:800;color:inherit;background:none;border:none;cursor:pointer;padding:0}
+.academy button:focus-visible,.paths button:focus-visible{outline:3px solid #ff762d;outline-offset:4px}
+.academy-actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 20px}
+.academy-actions button{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#173876;border:1px solid #b6c7ed;border-radius:12px;padding:14px 21px;min-height:52px;transition:transform .2s}
+.academy-actions button:first-child{color:white;background:#204fe1;border-color:#204fe1;box-shadow:0 10px 24px -9px #1646d798}
+.academy button svg{width:20px;height:20px}
+.academy-actions button:hover,.spot-controls button:hover{transform:translateY(-2px)}
+.academy .academy-quiz{display:inline-flex;align-items:center;gap:8px;color:#2945a5;font-size:15px;min-height:40px}
+.academy-quiz:hover span,.spot-info button:hover,.path-head button:hover{text-decoration:underline}
+.spotlight{position:relative;min-width:0;aspect-ratio:1.23;border:5px solid white;border-radius:30px;box-shadow:0 24px 50px -20px #17286866;background:#11224d;overflow:hidden;color:white}
+.spot-image,.spot-content:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.spot-content:after{content:"";background:linear-gradient(transparent 30%,#06133855 50%,#061338fa 90%)}
+@media(prefers-reduced-motion:no-preference){.spot-image{animation:spot-in .55s ease-out} @keyframes spot-in{from{opacity:.55;transform:scale(1.045)}}}
+.spot-label,.spot-info,.spot-controls{position:absolute;z-index:1}
+.spot-label{top:20px;left:20px;background:#081539e6;color:#fff;padding:8px 14px;border-radius:24px;font-size:11px}
+.spot-info{left:5%;bottom:6%;width:68%;font-size:14px;color:#e2ecff}
+.spot-info>button{font:700 clamp(19px,1.8vw,28px)/1.22 var(--f-head);text-align:left;color:#fff;margin-bottom:7px}
+.spot-info div button{text-decoration:underline;text-underline-offset:4px}
+.spot-controls{display:flex;gap:8px;bottom:6%;right:4%}
+.spot-controls button{border-radius:50%;background:#fff;color:#142656;font-size:21px;width:44px;height:44px}
+.paths{padding-block:34px 10px}
+.path-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.path-head h2{font:700 clamp(22px,2vw,30px)/1.25 var(--f-head);margin:0;color:white}
+.path-head button{color:#aecaff;flex:none}
+.paths .become{margin:0}
+body:not(.lite) .paths .bcard{background:#122344;border:1px solid #2a4066;box-shadow:none;border-radius:15px;transition:transform .2s,border-color .2s}
+.paths .bcard:hover{transform:translateY(-4px);border-color:#7ba7ff}
+.paths .bcard small,.paths .bcard .go{color:#adcaff}
+html[lang=ta] .academy h1{font-size:clamp(30px,3.3vw,48px);line-height:1.36;letter-spacing:0}
+@media(max-width:970px){
+.academy-grid{gap:25px;grid-template-columns:1fr 1fr}
+.spotlight{aspect-ratio:1/1.15}
+.spot-info{width:90%;bottom:78px}
+.spot-controls{left:5%;bottom:18px}
+}
+@media(max-width:760px){
+.academy-grid{display:flex;flex-direction:column;align-items:stretch;padding-block:34px;gap:22px}
+.academy h1{font-size:clamp(32px,8.5vw,46px);margin:14px 0}
+.academy p{font-size:16px}
+.academy-actions{margin:21px 0 8px;gap:8px}
+.academy-actions button{padding:12px 6px;font-size:14px;flex:1 1 140px;gap:5px}
+.spotlight{aspect-ratio:1.32;min-height:274px;border-radius:22px;border-width:3px}
+.spot-label{top:14px;left:14px;font-size:10px}
+.spot-info{font-size:13px;bottom:70px}
+.spot-controls{bottom:14px}
+.path-head button{font-size:13px}
+.offer #gobar{display:none}
+.paths{padding-block:24px 8px}
+}
+@media(max-width:640px){.paths .become{gap:10px}.paths .bcard img{height:50px;width:50px}.paths .bcard{grid-template-columns:50px 1fr auto}}
+</style>
 </head>
 <body>
 <a class="skip" href="#app">Skip to content</a>
@@ -3450,32 +3530,33 @@ async function doVerify(no){
 /* ---------- Pages ---------- */
 function pageHome(){
   return `
-  <section class="hs" aria-roledescription="carousel" aria-label="Featured programs">
-    ${HS.map((h,i)=>`<div class="hs-slide ${i===state.hs?"active":""}"><img src="${state.photos["h:"+i]||"img/"+h.img+".jpg"}" alt="" style="object-position:${h.pos||"center"}"${i?' loading="lazy"':""}><div class="hs-ov"></div></div>`).join("")}
-    <div class="wrap">
-      <div class="award">
-        <span class="award-medal" aria-hidden="true"><svg viewBox="0 0 64 64"><defs><linearGradient id="md" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".5" stop-color="#ffb703"/><stop offset="1" stop-color="#ff6a2b"/></linearGradient></defs>
-          <path d="M14 46 C6 36,6 22,14 12 M50 46 C58 36,58 22,50 12" fill="none" stroke="#ffd36b" stroke-width="2.4" stroke-linecap="round"/>
-          ${[0,1,2,3].map(i=>`<ellipse cx="${11-i*.6}" cy="${40-i*8}" rx="2.6" ry="5" transform="rotate(${-30+i*12} ${11-i*.6} ${40-i*8})" fill="#ffd36b"/><ellipse cx="${53+i*.6}" cy="${40-i*8}" rx="2.6" ry="5" transform="rotate(${30-i*12} ${53+i*.6} ${40-i*8})" fill="#ffd36b"/>`).join("")}
-          <circle cx="32" cy="30" r="16" fill="url(#md)"/><circle cx="32" cy="30" r="12" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/>
-          <text x="32" y="36" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="15" fill="#fff">1st</text>
-          <path d="M24 44 L20 58 L27 54 L31 60 L32 46 M40 44 L44 58 L37 54 L33 60 L32 46" fill="#ff6a2b"/></svg></span>
-        <span class="award-txt"><small>First in Pondicherry &amp; Villupuram</small><b>The region's first institute to introduce</b>
-          <span class="award-chips"><span>MLOps</span><span>Full-Stack AI</span><span>Supply Chain Analytics</span></span></span>
+  <section class="academy" aria-labelledby="academy-title">
+    <div class="wrap academy-grid">
+      <div class="academy-copy">
+        <div class="academy-location">Pondicherry &amp; Villupuram</div>
+        <h1 id="academy-title">Build a career in <span>AI &amp; Data Science</span></h1>
+        <p>Learn in English or Tamil, online or in class. Build real projects with industry mentors and get support for your first interview.</p>
+        <div class="academy-actions">
+          <button data-go="programs">Explore courses ${ARROW}</button>
+          <button data-act="enq">Book a free demo</button>
+        </div>
+        <button class="academy-quiz" data-qz="1">${I("target")} <span>Find my course in 5 questions</span> →</button>
       </div>
-      <div class="hs-text">${HS.map((h,i)=>`<div class="hs-t ${i===state.hs?"active":""}" aria-hidden="${i!==state.hs}"><span class="hs-tag">${h.tag.startsWith("First")?I("trophy"):""}${h.tag}${h.d?" · "+dur(course(h.course)):""}</span><h1>${h.h}</h1><p>${h.p}</p>
-        <div class="ctas"><button class="btn btn-flame" data-course="${h.course}" ${i!==state.hs?'tabindex="-1"':""}>Explore program ${ARROW}</button><button class="btn btn-ghost" data-brochure="${h.course}" ${i!==state.hs?'tabindex="-1"':""}>${I("download")} Download brochure</button></div></div>`).join("")}</div>
-      <div class="hs-ctrl"><button class="hs-arrow" data-hs="prev" aria-label="Previous slide">‹</button><div class="hs-dots">${HS.map((h,i)=>`<button data-hs="${i}" aria-label="Slide ${i+1}" aria-current="${i===state.hs}" class="${i<state.hs?"done":""}"><i></i></button>`).join("")}</div><button class="hs-arrow" data-hs="next" aria-label="Next slide">›</button></div>
-      <div class="hs-chips" aria-hidden="true">
-        <div class="chip"><span class="dot" style="background:#1f4ae0">${I("cap")}</span><div><small>Learners trained</small>10,000+</div></div>
-        <div class="chip"><span class="dot" style="background:#13a36b">${I("briefcase")}</span><div><small>Students placed</small>100+</div></div>
-        <div class="chip"><span class="dot" style="background:#ffb703">${I("star")}</span><div><small>Learner rating</small>4.8 / 5</div></div>
+      <div class="spotlight" role="group" aria-label="Featured programs">
+        <div class="spot-content" aria-live="polite" aria-atomic="true">${spotlightContent()}</div>
+        <div class="spot-controls">
+          <button data-hs="prev" aria-label="Previous program">←</button>
+          <button data-hs="next" aria-label="Next program">→</button>
+        </div>
       </div>
     </div>
   </section>
-  <div class="wrap"><div class="become">
-    ${[["aie","a"],["mlops","an"],["dsml","a"],["scm","a"]].map(([id,a])=>{const c=course(id);return`<button class="bcard" data-course="${id}"><img src="img/${c.img}.jpg" alt=""><span><small>Become ${a} · ${dur(c)}</small><b>${esc(c.short)}</b></span><span class="go">→</span></button>`}).join("")}
-  </div></div>
+  <div class="wrap paths">
+    <div class="path-head"><h2>Explore career paths</h2><button data-go="programs">All programs →</button></div>
+    <div class="become">
+      ${["aie","da","mlops","scm"].map(id=>{const c=course(id);return `<button class="bcard" data-course="${id}"><img src="img/${c.img}.jpg" alt=""><span><small>${dur(c)}</small><b>${esc(c.short)}</b></span><span class="go">↗︎</span></button>`}).join("")}
+    </div>
+  </div>
   <section class="block" style="padding-block:72px 40px"><div class="wrap">${FEAT()}</div></section>
   <div class="tools-mq"><div class="in"><span class="lab">Tools you'll master</span><div class="mq"><div class="mq-t">${[...TOOLS,...TOOLS].map(t=>`<span>${t}</span>`).join("")}</div></div></div></div>
 
@@ -3733,14 +3814,26 @@ function countdown(){
   clearInterval(cdTimer);tick();cdTimer=setInterval(tick,1000);
 }
 addEventListener("scroll",()=>{const h=document.documentElement,m=h.scrollHeight-h.clientHeight;$("#progress").style.transform=`scaleX(${m>0?h.scrollTop/m:0})`;$("#topbar").classList.toggle("scrolled",scrollY>20)},{passive:true});
-let hsTimer=null;
-function setHS(i){state.hs=(i+HS.length)%HS.length;
-  $$(".hs-slide").forEach((el,k)=>el.classList.toggle("active",k===state.hs));
-  $$(".hs-t").forEach((el,k)=>{const on=k===state.hs;el.classList.toggle("active",on);el.setAttribute("aria-hidden",String(!on));el.querySelectorAll("button").forEach(b=>on?b.removeAttribute("tabindex"):b.setAttribute("tabindex","-1"))});
-  $$(".hs-dots button").forEach((b,k)=>{b.setAttribute("aria-current",String(k===state.hs));b.classList.toggle("done",k<state.hs);const f=b.querySelector("i");f.style.animation="none";void f.offsetHeight;f.style.animation=""});
-  hsAuto()}
-function hsAuto(){clearTimeout(hsTimer);if(REDUCED||state.route!=="home")return;hsTimer=setTimeout(()=>{if(state.route==="home"&&$(".hs"))setHS(state.hs+1)},6500)}
-function afterRender(){countUps();pauseSvg();scrollSpy();if(state.route==="course")paintCerts();if(state.route==="verify"&&state.verifyId)doVerify(state.verifyId);if(state.route==="home"){hsAuto()}else clearTimeout(hsTimer);
+// Keep the photo keys used by the admin portal independent of display order.
+function featuredSlides(){
+  const slides=HS.map((h,key)=>({...h,key}));
+  const first=slides.find(h=>h.course==="da");
+  return first?[first,...slides.filter(h=>h!==first)]:slides;
+}
+function spotlightContent(){
+  const h=featuredSlides()[state.hs], c=course(h.img==="ai-analytics"?"dsml":h.course), tamil=document.documentElement.lang==="ta";
+  return `<img class="spot-image" src="${esc(state.photos["h:"+h.key]||"img/"+h.img+".jpg")}" alt="" fetchpriority="high">
+    <span class="spot-label"><span>${tamil?"சிறப்புப் படிப்பு":"Featured program"}</span> · ${state.hs+1} / ${HS.length}</span>
+    <div class="spot-info">
+      <button data-course="${c.id}">${esc(c.title)} <span aria-hidden="true">↗︎</span></button>
+      <div>${dur(c)} · <button data-brochure="${c.id}">${tamil?"கையேடு பதிவிறக்கம்":"Download brochure"}</button></div>
+    </div>`;
+}
+function setHS(i){
+  state.hs=(i+HS.length)%HS.length;
+  $(".spot-content").innerHTML=spotlightContent();
+}
+function afterRender(){countUps();pauseSvg();scrollSpy();if(state.route==="course")paintCerts();if(state.route==="verify"&&state.verifyId)doVerify(state.verifyId);
   const c=state.route==="course"&&course(state.courseId),T={programs:"Programs",trainers:"Trainers",placements:"Placements",about:"About",contact:"Contact",signin:"Portal log in",portal:"Portal",verify:"Verify a certificate",colleges:"For colleges & schools",uae:"Careers in the UAE",guides:"Free guides"}[state.route];
   document.title=c?`${c.title} (${dur(c)}) · Arivu Institute of AI & Analytics`:T?`${T} · Arivu Institute of AI & Analytics`:"Arivu Institute of AI & Analytics | AI, Data Science, MLOps & Supply Chain courses in Puducherry & Villupuram";
 }
@@ -3839,100 +3932,6 @@ document.addEventListener("submit",e=>{
 });
 if(location.hash.length>1)Object.assign(state,readHash());
 renderFooter();renderFab();countdown();render();restoreSession();
-
-/* ===== Living-night effects: drifting light spores (whole site), hanging light vines (home hero), pointer aura ===== */
-(function(){
-  const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,FINE=matchMedia("(hover:hover) and (pointer:fine)").matches;
-  const COL=[[53,231,255],[39,245,194],[157,123,255],[255,95,210],[255,255,255]];
-  const DPR=Math.min(devicePixelRatio||1,1.6);
-  const cv=document.createElement("canvas");cv.id="fx";cv.setAttribute("aria-hidden","true");document.body.prepend(cv);
-  const x=cv.getContext("2d");let W=0,H=0,ptr={x:-9999,y:-9999,on:false};
-  /* pre-rendered glow sprites */
-  const sprite=c=>{const s=document.createElement("canvas");s.width=s.height=64;const g=s.getContext("2d"),r=g.createRadialGradient(32,32,0,32,32,32);
-    r.addColorStop(0,`rgba(255,255,255,1)`);r.addColorStop(.18,`rgba(${c},.9)`);r.addColorStop(.5,`rgba(${c},.22)`);r.addColorStop(1,`rgba(${c},0)`);g.fillStyle=r;g.fillRect(0,0,64,64);return s};
-  const SPR=COL.map(c=>sprite(c.join(",")));
-  const rnd=(a,b)=>a+Math.random()*(b-a);
-  let P=[],S=[];
-  function seed(){
-    const n=Math.round(Math.min(110,Math.max(36,W*H/16000)));
-    P=Array.from({length:n},()=>({x:Math.random(),y:Math.random(),z:rnd(.25,1),r:rnd(3,11),c:Math.random()<.5?0:Math.random()<.5?1:Math.random()<.6?2:Math.random()<.5?3:4,ph:rnd(0,6.28),sp:rnd(.004,.014),vx:0,vy:0}));
-    S=Array.from({length:W<700?3:7},()=>({x:Math.random(),y:Math.random(),z:rnd(.6,1),r:rnd(16,30),ph:rnd(0,6.28),sp:rnd(.006,.012),rot:rnd(0,6.28),n:14+((Math.random()*8)|0)}));
-  }
-  function size(){W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;x.setTransform(DPR,0,0,DPR,0,0);seed();if(RM)frame(0)}
-  let last=0,T=0;
-  function frame(now){
-    const dt=Math.min(.05,(now-last)/1000||.016);last=now;T+=dt;
-    x.clearRect(0,0,W,H);x.globalCompositeOperation="lighter";
-    const sy=scrollY;
-    for(const p of P){
-      p.y-=p.sp*p.z*dt;p.x+=Math.sin(T*.35+p.ph)*.00035*p.z;
-      let px=p.x*W+p.vx,py=((p.y*H-sy*p.z*.12)%H+H)%H+p.vy;
-      if(ptr.on){const dx=px-ptr.x,dy=py-ptr.y,d=Math.hypot(dx,dy);if(d<150&&d>0){const f=(1-d/150)*26;p.vx+=dx/d*f*dt*8;p.vy+=dy/d*f*dt*8}}
-      p.vx*=.94;p.vy*=.94;
-      if(p.y<-.05){p.y=1.05;p.x=Math.random()}
-      const a=(.3+.7*Math.pow(Math.sin(T*.9+p.ph)*.5+.5,2))*p.z,r=p.r*p.z*2.2;
-      x.globalAlpha=a;x.drawImage(SPR[p.c],px-r,py-r,r*2,r*2);
-      p._x=px;p._y=py;
-    }
-    /* threads of light between spores near the pointer */
-    if(ptr.on){x.lineWidth=1;for(let i=0;i<P.length;i++){const a=P[i],da=Math.hypot(a._x-ptr.x,a._y-ptr.y);if(da>190)continue;
-      for(let j=i+1;j<P.length;j++){const b=P[j],d=Math.hypot(a._x-b._x,a._y-b._y);if(d<130&&Math.hypot(b._x-ptr.x,b._y-ptr.y)<190){x.globalAlpha=(1-d/130)*.5;x.strokeStyle="rgb(53,231,255)";x.beginPath();x.moveTo(a._x,a._y);x.lineTo(b._x,b._y);x.stroke()}}}}
-    /* seed-lights: slow rotating filaments around a bright core */
-    for(const s of S){
-      s.y-=s.sp*dt;s.x+=Math.sin(T*.2+s.ph)*.0004;s.rot+=dt*.25;if(s.y<-.1){s.y=1.1;s.x=Math.random()}
-      const px=s.x*W,py=((s.y*H-sy*s.z*.2)%(H*1.2)+H*1.2)%(H*1.2)-H*.1,R=s.r*(1+.12*Math.sin(T*1.6+s.ph));
-      x.globalAlpha=.5;x.strokeStyle="rgba(200,245,255,.55)";x.lineWidth=.6;x.beginPath();
-      for(let i=0;i<s.n;i++){const an=s.rot+i/s.n*6.283,ex=px+Math.cos(an)*R,ey=py+Math.sin(an)*R*.9-R*.25*Math.abs(Math.cos(an));x.moveTo(px,py);x.quadraticCurveTo(px+Math.cos(an)*R*.5,py+Math.sin(an)*R*.5-R*.3,ex,ey)}
-      x.stroke();
-      x.globalAlpha=.9;for(let i=0;i<s.n;i++){const an=s.rot+i/s.n*6.283,ex=px+Math.cos(an)*R,ey=py+Math.sin(an)*R*.9-R*.25*Math.abs(Math.cos(an));x.drawImage(SPR[4],ex-2.5,ey-2.5,5,5)}
-      x.globalAlpha=.85;x.drawImage(SPR[0],px-R*.7,py-R*.7,R*1.4,R*1.4);
-    }
-    x.globalAlpha=1;x.globalCompositeOperation="source-over";
-    vines(dt);
-    if(!RM&&!document.hidden)requestAnimationFrame(frame);
-  }
-  /* ---- hero vines: strands of light hanging from the top of the home hero, swaying, with beads of light sliding down ---- */
-  let hc=null,hx=null,V=[],hW=0,hH=0;
-  function vineSetup(){
-    const hs=document.querySelector(".hs");if(!hs){hc=null;return}
-    hc=hs.querySelector(".hs-fx");if(!hc){hc=document.createElement("canvas");hc.className="hs-fx";hc.setAttribute("aria-hidden","true");hs.insertBefore(hc,hs.querySelector(".wrap"))}
-    hx=hc.getContext("2d");const r=hs.getBoundingClientRect();hW=r.width;hH=r.height;hc.width=hW*DPR;hc.height=hH*DPR;hx.setTransform(DPR,0,0,DPR,0,0);
-    const n=Math.round(hW/(hW<700?30:22));
-    V=Array.from({length:n},(_,i)=>{const fx=(i+Math.random())/n,side=.18+.82*Math.pow(fx,1.6);return{x:fx*hW,len:hH*rnd(.22,.72)*(.55+.45*side),ph:rnd(0,6.28),amp:rnd(10,34),c:Math.random()<.55?0:Math.random()<.5?2:Math.random()<.6?3:1,a:side*rnd(.35,1),beads:Array.from({length:2+((Math.random()*3)|0)},()=>({t:Math.random(),v:rnd(.03,.09)}))}});
-    if(RM)vines(0);
-  }
-  function vines(dt){
-    if(!hc||!hc.isConnected)return;const r=hc.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
-    hx.clearRect(0,0,hW,hH);hx.globalCompositeOperation="lighter";hx.lineCap="round";
-    const mx=ptr.x-r.left,my=ptr.y-r.top,N=16;
-    for(const v of V){
-      const pts=[];
-      for(let i=0;i<=N;i++){const k=i/N,y=k*v.len;let px=v.x+Math.sin(T*.55+v.ph+k*2.2)*v.amp*Math.pow(k,1.4)+Math.sin(T*.23+v.ph*2)*6*k;
-        if(ptr.on){const dx=px-mx,dy=y-my,d=Math.hypot(dx,dy);if(d<170)px+=dx/(d||1)*(1-d/170)*46*k}
-        pts.push([px,y])}
-      const c=COL[v.c].join(","),g=hx.createLinearGradient(0,0,0,v.len);g.addColorStop(0,`rgba(${c},0)`);g.addColorStop(.35,`rgba(${c},${.28*v.a})`);g.addColorStop(1,`rgba(${c},${.95*v.a})`);
-      hx.strokeStyle=g;hx.lineWidth=1.3;hx.globalAlpha=1;hx.beginPath();hx.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<=N;i++)hx.lineTo(pts[i][0],pts[i][1]);hx.stroke();
-      const tip=pts[N],tr=7+3*Math.sin(T*2+v.ph);hx.globalAlpha=v.a;hx.drawImage(SPR[v.c],tip[0]-tr,tip[1]-tr,tr*2,tr*2);
-      for(const b of v.beads){b.t+=b.v*dt;if(b.t>1)b.t=0;const f=b.t*N,i=Math.min(N-1,f|0),q=f-i,bx=pts[i][0]+(pts[i+1][0]-pts[i][0])*q,by=pts[i][1]+(pts[i+1][1]-pts[i][1])*q;hx.globalAlpha=v.a*Math.sin(b.t*3.14);hx.drawImage(SPR[4],bx-3,by-3,6,6)}
-    }
-    hx.globalAlpha=1;hx.globalCompositeOperation="source-over";
-  }
-  /* ---- pointer: aura + light on cards ---- */
-  let aura=null,ax=0,ay=0;
-  if(FINE&&!RM){aura=document.createElement("div");aura.id="aura";aura.setAttribute("aria-hidden","true");document.body.appendChild(aura);
-    (function follow(){ax+=(ptr.x-ax)*.12;ay+=(ptr.y-ay)*.12;aura.style.transform=`translate(${ax}px,${ay}px)`;requestAnimationFrame(follow)})()}
-  addEventListener("pointermove",e=>{ptr.x=e.clientX;ptr.y=e.clientY;ptr.on=e.pointerType!=="touch";if(aura)aura.style.opacity=ptr.on?1:0;
-    if(!FINE)return;const c=e.target.closest&&e.target.closest(".card,.stat,.feat,.tt,.step,.tr,.pc,.wc,.pj,.tile,.mkt>div,.box,.fq,.module,.side,.form,.cstats>div,.bcard");
-    if(c){const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")}},{passive:true});
-  document.addEventListener("pointerleave",()=>{ptr.on=false;if(aura)aura.style.opacity=0});
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!RM){last=performance.now();requestAnimationFrame(frame)}});
-  let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{size();vineSetup()},150)});
-  /* hook into the site's render cycle */
-  const prev=afterRender;
-  afterRender=function(){prev();document.body.classList.toggle("lite",false);vineSetup()};
-  document.body.classList.toggle("lite",false);
-  size();vineSetup();if(!RM)requestAnimationFrame(frame);
-})();
 
 /* ===== v13: new course cards, course page (tabs + learning path), certificate, orbit hero, mobile dock ===== */
 /* ---------- Certificate (drawn on canvas; previews and downloads share one drawing) ---------- */
@@ -4097,7 +4096,7 @@ function orbitHTML(){
   return`<div class="orb-core"><b>அறிவு</b><small>${COURSES.length} programs</small></div>${ring(ks.slice(0,3),118,48,false)}${ring(ks.slice(3),200,80,true)}`;
 }
 function v13After(){
-  const h=$(".hs-chips");if(h){h.className="orbit";h.removeAttribute("aria-hidden");h.innerHTML=orbitHTML()}
+  
   const d=$("#dock");if(d){const r=state.route==="course"?"programs":state.route;d.querySelectorAll("[data-go]").forEach(b=>b.setAttribute("aria-current",String(b.dataset.go===r||(b.dataset.go==="signin"&&r==="portal"))))}
 }
 (function(){
@@ -4164,6 +4163,7 @@ render();
   let px=innerWidth/2,py=innerHeight/2,ex=0,ey=0,hr=0,tilt=0,lastY=scrollY,vel=0,fl=1;
   addEventListener("pointermove",e=>{px=e.clientX;py=e.clientY},{passive:true});
   function loop(){
+    if(bot.classList.contains("over-intro")&&panel.hidden){requestAnimationFrame(loop);return}
     const r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.35,dx=px-cx,dy=py-cy,d=Math.hypot(dx,dy)||1,k=Math.min(1,d/260);
     ex+=((dx/d)*7*k-ex)*.14;ey+=((dy/d)*5*k-ey)*.14;hr+=(Math.max(-10,Math.min(10,dx/50))-hr)*.08;
     const v=scrollY-lastY;lastY=scrollY;vel+=(v-vel)*.2;tilt+=(Math.max(-16,Math.min(16,vel*.9))-tilt)*.12;fl+=((1+Math.min(1.6,Math.abs(vel)/14))-fl)*.15;
@@ -4244,7 +4244,15 @@ render();
   let idleT;const idle=()=>{clearTimeout(idleT);idleT=setTimeout(()=>{mood("wave",1600);speak("Still deciding? Tell me your goal and I'll suggest a program.")},45000)};
   ["pointermove","scroll","keydown"].forEach(ev=>addEventListener(ev,idle,{passive:true}));idle();
   /* render hook + greeting */
-  const prev=afterRender;afterRender=function(){prev();context()};context();
+  const observer=new IntersectionObserver(entries=>{
+    bot.classList.toggle("over-intro",entries.some(e=>e.boundingClientRect.bottom>0&&e.target.isConnected));
+  });
+  const prev=afterRender;afterRender=function(){
+    prev();context();observer.disconnect();
+    const intro=document.querySelector(".paths");
+    bot.classList.toggle("over-intro",!!intro);
+    if(intro)observer.observe(intro);
+  };context();
   setTimeout(()=>{bot.classList.add("in");setTimeout(()=>{mood("wave",1800);speak("Vanakkam! I'm Arivu Bot, your guide. Tap me anytime.",{force:true})},RM?0:900)},600);
 })();
 
@@ -4443,7 +4451,7 @@ function admBar(c){
   let greeted=false;
   const prev=afterRender;
   afterRender=function(){prev();
-    if(state.route==="home"&&!$(".adm")){const bc=$(".become");const at=bc?bc.parentElement:$(".hs");if(at)at.insertAdjacentHTML("afterend",admBar(null))}
+    if(state.route==="home"&&!$(".adm")){const bc=$(".become");const at=bc?bc.parentElement:$(".academy");if(at)at.insertAdjacentHTML("afterend",admBar(null))}
     if(state.route==="course"&&!$(".adm")){const h=$(".cx-hero");if(h)h.insertAdjacentHTML("afterend",admBar(course(state.courseId)))}
     if(state.route==="home"&&!$(".homewall")){const s=$$("section.block").find(x=>{const e=x.querySelector(".eyebrow");return e&&/Partners/.test(e.textContent)});
       if(s){const all=[...new Set(["genai","ds","da","de","scm","dm"].flatMap(companiesFor))].slice(0,36);
@@ -4478,8 +4486,8 @@ function openingHTML(){
   const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("on");io.unobserve(en.target)}}),{threshold:0,rootMargin:"0px 0px -12% 0px"});
   const prev=afterRender;
   afterRender=function(){prev();
-    if(state.route==="home"&&!$(".gopen")){const h=openingHTML(),at=$(".adm")||$(".hs");if(h&&at){at.insertAdjacentHTML("afterend",h);io.observe($(".gopen"))}}
-    if(state.route==="home"&&!$(".bnx")){const at=$(".gopen")||$(".adm")||$(".hs");if(at){at.insertAdjacentHTML("afterend",benefitsHTML());io.observe($(".bnx"))}}
+    if(state.route==="home"&&!$(".gopen")){const h=openingHTML(),at=$(".adm")||$(".academy");if(h&&at){at.insertAdjacentHTML("afterend",h);io.observe($(".gopen"))}}
+    if(state.route==="home"&&!$(".bnx")){const at=$(".gopen")||$(".adm")||$(".academy");if(at){at.insertAdjacentHTML("afterend",benefitsHTML());io.observe($(".bnx"))}}
   };
   render();
 })();
@@ -4751,7 +4759,7 @@ renderFab=function(){_rf();const f=$("#enqForm");if(!f||$("#eq-d"))return;const 
 
 /* ---------- 10. Tamil switch ---------- */
 let TA=false;try{TA=localStorage.getItem("arivu-ta")==="1"}catch(e){}
-const TAD={"Home":"முகப்பு","Programs":"படிப்புகள்","Placements":"வேலைவாய்ப்பு","About":"எங்களைப் பற்றி","Contact":"தொடர்பு","Colleges":"கல்லூரிகள்","UAE Jobs":"UAE வேலைகள்","Free demo":"இலவச டெமோ","Log in":"உள்நுழை","Book a free demo":"இலவச டெமோ வகுப்பு பதிவு","Free demo class":"இலவச டெமோ வகுப்பு","Get directions":"வழி காட்டு","Call":"அழைக்க",
+const TAD={"Build a career in":"உங்கள் தொழில் பாதை","AI & Data Science":"ஏஐ மற்றும் தரவு அறிவியல்","Pondicherry & Villupuram":"புதுச்சேரி & விழுப்புரம்","Learn in English or Tamil, online or in class. Build real projects with industry mentors and get support for your first interview.":"தமிழ் அல்லது ஆங்கிலத்தில், நேரிலோ ஆன்லைனிலோ கற்றுக்கொள்ளுங்கள். நிபுணர்களுடன் செயல்திட்டங்களை உருவாக்கி நேர்காணலுக்குத் தயாராகுங்கள்.","Explore courses":"படிப்புகளைப் பாருங்கள்","Find my course in 5 questions":"5 கேள்விகளில் படிப்பைத் தேர்வு செய்யுங்கள்","Featured program":"சிறப்புப் படிப்பு","Explore career paths":"தொழில் வாய்ப்புகள்","All programs →":"அனைத்தும் →","Home":"முகப்பு","Programs":"படிப்புகள்","Placements":"வேலைவாய்ப்பு","About":"எங்களைப் பற்றி","Contact":"தொடர்பு","Colleges":"கல்லூரிகள்","UAE Jobs":"UAE வேலைகள்","Free demo":"இலவச டெமோ","Log in":"உள்நுழை","Book a free demo":"இலவச டெமோ வகுப்பு பதிவு","Free demo class":"இலவச டெமோ வகுப்பு","Get directions":"வழி காட்டு","Call":"அழைக்க",
  "Tech skills + communication":"தொழில்நுட்பத் திறன் + தொடர்புத் திறன்","Explore program":"படிப்பைப் பார்க்க","Download brochure":"கையேடு பதிவிறக்கம்","Download":"பதிவிறக்கம்",
  "Programs built around the jobs that are hiring":"வேலை வாய்ப்புள்ள துறைகளுக்கான படிப்புகள்","Next batches starting soon":"விரைவில் தொடங்கும் அடுத்த பேட்ச்கள்","Eight paths. Pick yours.":"உங்கள் பாதையைத் தேர்ந்தெடுங்கள்","From first class to first offer":"முதல் வகுப்பு முதல் முதல் வேலை வரை",
  "Learn live":"நேரடியாகக் கற்றுக்கொள்ளுங்கள்","Build real projects":"உண்மையான ப்ராஜெக்ட்கள்","Get interview-ready":"நேர்காணலுக்குத் தயாராகுங்கள்","Get placed":"வேலையில் சேருங்கள்","Frequently asked questions":"அடிக்கடி கேட்கப்படும் கேள்விகள்","Projects you'll build with us":"நீங்கள் உருவாக்கும் ப்ராஜெக்ட்கள்",
@@ -4815,7 +4823,7 @@ renderNav=function(){_rn();const nav=$("#nav");if(nav&&!nav.querySelector(".lang
 /* ---------- home & course page injections ---------- */
 const prev=afterRender;
 afterRender=function(){prev();const r=state.route;
-  if(r==="home"&&!$(".tc-sec")){const at=$(".bnx")||$(".gopen")||$(".hs");if(at)at.insertAdjacentHTML("afterend",sec(tcBand(),0,"tc-sec"))}
+  if(r==="home"&&!$(".tc-sec")){const at=$(".bnx")||$(".gopen")||$(".academy");if(at)at.insertAdjacentHTML("afterend",sec(tcBand(),0,"tc-sec"))}
   if(r==="home"&&!$(".mf-sec")){const s=$$("section.block").find(x=>{const e=x.querySelector(".eyebrow");return e&&/Career tracks/.test(e.textContent)});
     const html=sec(maarifaHTML(),1,"mf-sec")+sec(quizCTA(),0,"qz-sec");if(s)s.insertAdjacentHTML("afterend",html)}
   if(r==="home"&&!$(".rv-sec")){const f=$(".faqgrid")?.closest("section");if(f){f.insertAdjacentHTML("beforebegin",(OPENING_PHOTOS.length?sec(openingGallery(),0,"og-sec"):"")+sec(guidesHTML(),0,"gd-sec")+sec(reviewHTML(),1,"rv-sec"))}}
@@ -4830,7 +4838,7 @@ document.addEventListener("click",e=>{
   const q=e.target.closest("[data-qz]");if(q){e.stopPropagation();return openQuiz()}
   const qa1=e.target.closest("[data-qa]");if(qa1){e.stopPropagation();const v=qa1.dataset.qa;if(v==="back")qa.pop();else if(v==="again")qa=[];else qa.push(+v);$("#qzb").innerHTML=quizBody();if(TA)taWalk(true);return}
   const en=e.target.closest("[data-emin]");if(en){e.stopPropagation();emiN=+en.dataset.emin;const box=en.closest(".emi"),c=course(box.dataset.emi);box.outerHTML=emiHTML(c);if(TA)taWalk(true);return}
-  const t=e.target.closest("[data-ta]");if(t){e.stopPropagation();TA=!TA;try{localStorage.setItem("arivu-ta",TA?"1":"0")}catch(x){}taWalk(false);render();renderFab();toast(TA?"தமிழில் காட்டப்படுகிறது (முக்கிய பகுதிகள்)":"Showing English");return}
+  const t=e.target.closest("[data-ta]");if(t){e.stopPropagation();$("#mnav").hidden=true;$(".menu-btn").setAttribute("aria-expanded","false");TA=!TA;try{localStorage.setItem("arivu-ta",TA?"1":"0")}catch(x){}taWalk(false);render();renderFab();toast(TA?"தமிழில் காட்டப்படுகிறது (முக்கிய பகுதிகள்)":"Showing English");return}
   const j=e.target.closest("[data-jump2]");if(j){e.stopPropagation();$("#"+j.dataset.jump2)?.scrollIntoView({behavior:"smooth",block:"start"});return}
 },true);
 document.addEventListener("submit",e=>{const f=e.target;
