@@ -1,0 +1,41 @@
+{
+  "@type": "EducationalOrganization",
+  "@id": "https://www.arivu.online/#org",
+  "name": "Arivu Institute of AI & Analytics",
+  "alternateName": "Arivu",
+  "url": "https://www.arivu.online/",
+  "logo": "https://www.arivu.online/favicon.svg",
+  "description": "Pondicherry & Villupuram's first institute to introduce MLOps, Full-Stack AI and Supply Chain Analytics. 23 live programs (5 weeks to 8 months) in AI, Data Science, Data Analytics, Power BI, Data Engineering, AWS, Digital Marketing, Spoken English, IELTS and foreign languages, with real-world projects, internship and 100% placement support.",
+  "telephone": "+91-8300094669",
+  "areaServed": [
+    "Puducherry",
+    "Villupuram",
+    "India"
+  ],
+  "email": "arivuinstituteofaianalytics@gmail.com",
+  "hasMap": "https://maps.app.goo.gl/sFYHtd7EHkZyHQGB7",
+  "address": [
+    {
+      "@type": "PostalAddress",
+      "streetAddress": "No. 855/306, Second Floor, Above Indian Bank, next to Municipality Higher Secondary School, East Pondy Road",
+      "addressLocality": "Villupuram",
+      "postalCode": "605602",
+      "addressRegion": "Tamil Nadu",
+      "addressCountry": "IN"
+    },
+    {
+      "@type": "PostalAddress",
+      "addressLocality": "Puducherry",
+      "addressRegion": "Puducherry",
+      "addressCountry": "IN"
+    }
+  ],
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "Udyam Registration Number",
+    "value": "UDYAM-TN-31-0118710"
+  },
+  "sameAs": [
+    "https://maps.app.goo.gl/sFYHtd7EHkZyHQGB7"
+  ]
+}

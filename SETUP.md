@@ -4,7 +4,9 @@ This folder is the complete website plus the backend for the student, faculty an
 Your Google Sheet is the database. Everything runs on free Google and Vercel plans.
 
 ```
-index.html            the website and the portal
+index.html, courses/  generated HTML for the home page and all programs
+assets/               site styles, catalogue, app, public data and interactive tools
+scripts/              HTML template and static page generator
 img/                  photos
 favicon.svg           browser-tab icon
 robots.txt, sitemap.xml
@@ -38,14 +40,20 @@ Your website already points to your existing script URL (`…/macros/s/AKfycbxP9
    Keep *Execute as: Me* and *Who has access: Anyone*.
 
 > Do not use "New deployment". That creates a different URL, and the website would no longer reach your Sheet.
-> If you ever do get a new URL, paste it into `api:` in `index.html` (search for `const CONFIG`).
+> If you ever do get a new URL, paste it into `api:` in `assets/app.js` (search for `const CONFIG`).
 
 **Check it works:** open your `/exec` URL in a browser. You should see `{"ok":true,"service":"Arivu portal API",…}`.
+
+## Updating courses and student tools
+
+Edit program records and fee overrides in `assets/catalog.js`. The admissions tools and the static site use this same data. After changing the catalogue, metadata, or `scripts/shell.html`, run `node scripts/build.cjs` at the repository root. Commit the generated index, course pages and sitemap with your edits. Serve the site from the root of a local web server to preview it. For example, run `python3 -m http.server 8000` then visit http://localhost:8000/.
+
+Add confirmed public sessions to `assets/public-data.js` with the fields documented in that file. Each matching session replaces its calendar estimate for the course, schedule and location. Update remaining seats manually. The public schedule does not query the private portal. Keep private information out of this file. Publish student stories only after obtaining consent and verifying outcomes. The homepage reads the photos, reviews and stories arrays and hides empty sections.
 
 ## 2. Upload the website to GitHub (Vercel redeploys by itself)
 
 1. Open your repository on github.com, then click **Add file → Upload files**.
-2. Drag in `index.html`, `favicon.svg`, `robots.txt`, `sitemap.xml`, `SETUP.md` and the `img` folder. **Don't upload `apps-script`**; it isn't needed on the website.
+2. Drag in `index.html`, `courses/`, `assets/`, `scripts/`, `favicon.svg`, `robots.txt`, `sitemap.xml`, `SETUP.md` and the `img` folder. **Don't upload `apps-script`**; it isn't needed on the website.
 3. Click **Commit changes**. The site updates at https://www.arivu.online in about a minute.
 
 ## 3. First login and daily use
@@ -82,13 +90,13 @@ Only admins can create or remove accounts, and there is no public sign-up. To ma
 Students watch it inside the portal with their name moving across the video. The Drive "open in new window" button is blocked, and right-click is disabled on the player.
 
 **Be aware:** with "Anyone with the link", a student who finds the link in the browser's developer tools could share it. The name watermark discourages screen recording, but nothing on the web can fully stop it. For stricter control, share the video only with your students' Gmail addresses (General access: Restricted). Students then need to be signed in to that Gmail in the same browser for the video to play.
-If a Drive video ever refuses to play inside the portal, set `videoSandbox:false` in `const CONFIG` in `index.html`.
+If a Drive video ever refuses to play inside the portal, set `videoSandbox:false` in `const CONFIG` in `assets/app.js`.
 
 YouTube **unlisted** links also work in the same field.
 
-## 5. Settings in index.html
+## 5. Website settings
 
-Search for `const CONFIG` in `index.html`:
+Search for `const CONFIG` in `assets/app.js`:
 
 ```js
 api:"https://script.google.com/macros/s/…/exec",   // your Apps Script URL (already set)
@@ -106,7 +114,7 @@ campuses:[["Villupuram branch","No. 855/306, Second Floor (Above Indian Bank, �
 - **Speed and limits:** each portal action takes about 1–3 seconds, because Google runs the script fresh each time. Free Google accounts allow about 30 portal actions at the same moment, which suits a few hundred active students. If you grow into the thousands, the same portal can move to a proper database later.
 - **Backups:** File → Make a copy of the Sheet now and then, or use File → Version history.
 - **Editing data directly:** you can fix a typo in the Sheet, but don't rename the column headers or the tabs.
-- **Course content** (syllabus, durations, photos) is still edited in `index.html`. See the `COURSES` list.
+- **Course content** (syllabus, durations, photos) is edited in `assets/catalog.js`. See the `COURSES` list.
 
 ## 7. Claims on the site
 
@@ -115,14 +123,14 @@ Keep evidence for "first institute in Pondicherry & Villupuram" and "globally re
 ## 8. Admission bar, mascots and the careers section
 
 - The **Next batch** bar (with Nila the owl and Kutti the elephant) picks the earliest upcoming batch by itself and counts down to 9:00 am on the start day. There's nothing to update.
-- Each program page has a **Careers** tab with salary figures and a source link for each track. To change the figures, search `function demandFor` in `index.html`.
+- Each program page has a **Careers** tab with salary figures and a source link for each track. To change the figures, search `function demandFor` in `assets/app.js`.
 - The **company wall** lists companies that hire for these roles in India. It is not a list of Arivu placement partners, and the site says so. To show your real placement partners instead, edit the names in `function companiesFor` and change the label text near `Get placed`. Only use company logos or names as "partners" if you have their permission.
 
 ## 9. "Now open" card and student benefits
 
-The Villupuram branch opened on Monday 14 December 2026. The top bar and the home-page "Now open" card say so; the card hides itself after 31 January 2027. To change it, search `function openingHTML` in `index.html`.
+The Villupuram branch opened on Monday 14 December 2026. The top bar and the home-page "Now open" card say so; the card hides itself after 31 January 2027. To change it, search `function openingHTML` in `assets/app.js`.
 
-The **Student benefits** section (home page, and a short strip on every program page) lists: LMS student portal, free Arivu bag and study kit for the first 100 students, digital notes, and easy EMI options. Edit them in `const BENEFITS` in `index.html`. When the 100 kits are given out, remove that line.
+The **Student benefits** section (home page, and a short strip on every program page) lists: LMS student portal, free Arivu bag and study kit for the first 100 students, digital notes, and easy EMI options. Edit them in `const BENEFITS` in `assets/app.js`. When the 100 kits are given out, remove that line.
 
 ## 10. Your new domain: www.arivu.online
 
@@ -135,7 +143,7 @@ The website, sitemap, Google search details and every certificate already use ww
 
 ## 11. Fees and course certificates
 
-- Fees and offer prices are in `index.html`. Search `fee:[`. The first number is the regular fee and the second is the offer price, for example `fee:[90000,35000]`. Programs without `fee` show "Call for fees".
+- Fees and offer prices are in `assets/catalog.js`. Search `fee:[`. The first number is the regular fee and the second is the offer price, for example `fee:[90000,35000]`. Programs without `fee` show "Call for fees".
 - Advertising rules (ASCI) expect a struck-out "regular" fee to be a price you really charge. Keep a record of it.
 - **Course certificates:** in **Admin → Certificates → Issue certificate**, choose the student, then **Certificate for**: either the full program or one module (for example "Python programming"). Each certificate gets its own number, and anyone can verify it. Issuing the full program certificate marks the student as completed.
 - This needs the new `apps-script/Code.gs` (step 1). The Certificates tab gets a new `module` column by itself; you don't need to run setup again.
@@ -146,7 +154,7 @@ Your Udyam number (UDYAM-TN-31-0118710) is shown in the footer, on the Contact p
 
 ## 13. Google Business Profile
 
-See `GOOGLE_BUSINESS_PROFILE.txt` for the steps and text to paste. Once your profile is verified, copy its review link and paste it into `gbpReview:""` in `const CONFIG` in `index.html`. A "Write a Google review" link then appears in the footer and on the Contact page.
+See `GOOGLE_BUSINESS_PROFILE.txt` for the steps and text to paste. Once your profile is verified, copy its review link and paste it into `gbpReview:""` in `const CONFIG` in `assets/app.js`. A "Write a Google review" link then appears in the footer and on the Contact page.
 
 ## 10. December 2026 additions (v19)
 
@@ -157,5 +165,5 @@ See `GOOGLE_BUSINESS_PROFILE.txt` for the steps and text to paste. Once your pro
 - Course pages: EMI calculator (indicative split of the offer fee) and Maarifa badge on language courses.
 - Free demo form: demo date + preferred time; after booking, WhatsApp opens with the details pre-filled.
 - Tamil switch (தமிழ்) in the menu translates the main headings, buttons and course summaries; the choice is remembered.
-- **To add opening-day photos or student reviews:** search `index.html` for `OPENING_PHOTOS` and `REVIEWS`, upload the photos to `img/` and fill in the arrays. Both sections stay hidden while empty.
+- **To add opening-day photos or student reviews:** open `assets/public-data.js` and use `photos` and `reviews`, upload the photos to `img/` and fill in the arrays. Both sections stay hidden while empty.
 - To show a direct "write a review" link, set `CONFIG.gbpReview` to your Google review link.
