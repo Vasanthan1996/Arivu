@@ -16,7 +16,7 @@ const schema=c=>({
 });
 const list={'@type':'ItemList',numberOfItems:COURSES.length,itemListElement:COURSES.map((c,i)=>({'@type':'ListItem',position:i+1,item:schema(c)}))};
 const directory=`<nav aria-label="Course directory">${COURSES.map(c=>`<a href="${coursePath(c)}">${esc(c.title)}<small>${dur(c)} · ${c.hours} live hours</small></a>`).join('')}</nav>`;
-const contact='<p><a href="tel:+918300094669">Call 83000 94669 for a free demo</a> · <a href="/">Arivu home</a></p>';
+const contact='<p><a href="tel:+918300094669">Call 83000 94669 for a free demo</a> · <a href="/">Arivu home</a> · ISO 9001:2015 certified institute</p>';
 function content(c){
   if(!c)return `<section class="academy"><div class="wrap academy-grid"><div><div class="academy-location">Pondicherry &amp; Villupuram</div><h1>Build a career in <span>AI &amp; Data Science</span></h1><p>Study online or in class in English or Tamil. Build projects with industry mentors.</p></div><div class="spotlight"><img class="spot-image" alt="Data analytics program" src="/img/data-analytics.webp"></div></div></section><div class="wrap readable"><h2>Explore ${COURSES.length} courses</h2>${contact}${directory}</div>`;
   return `<article class="wrap readable"><a href="/">All courses</a><h1>${esc(c.title)}</h1><p>${esc(c.blurb)}</p>

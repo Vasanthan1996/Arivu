@@ -8,6 +8,7 @@
 const CONFIG={
   siteUrl:"https://www.arivu.online/",
   udyam:"UDYAM-TN-31-0118710",
+  iso:{std:"ISO 9001:2015",no:"EU/QMS/02368",body:"EU Certification Limited",issued:"28 December 2026",valid:"27 December 2029",img:"img/iso-9001-certificate.jpg"},
   gbpReview:"",
   api:"https://script.google.com/macros/s/AKfycbxP9TXBCaZ29nsffEkVsqXC7RPt471YiJ4xA1CXgVmuhunPGbVylRGGMGQjSHOFoQRm/exec",
   whatsapp:"918300094669",
@@ -673,7 +674,7 @@ function certSVG(c,o={}){
   <rect x="22" y="22" width="756" height="516" rx="10" fill="none" stroke="#c9d3f5" stroke-width="1.2"/>
   <g transform="translate(376,36)">${logoSVG(48)}</g>
   <text x="400" y="112" text-anchor="middle" font-family="Poppins,sans-serif" font-size="13" font-weight="800" letter-spacing="3" fill="#0b1a4f">ARIVU INSTITUTE OF AI &amp; ANALYTICS</text>
-  <text x="400" y="131" text-anchor="middle" font-family="Mulish,sans-serif" font-size="11.5" font-weight="700" fill="#c2410c">In collaboration with SRM Infotech, Pondicherry</text>
+  <text x="400" y="129" text-anchor="middle" font-family="Mulish,sans-serif" font-size="11.5" font-weight="700" fill="#c2410c">In collaboration with SRM Infotech, Pondicherry</text>${CONFIG.iso?`<text x="400" y="144" text-anchor="middle" font-family="Mulish,sans-serif" font-size="10" font-weight="800" letter-spacing=".6" fill="#1f4ae0">AN ${CONFIG.iso.std} CERTIFIED INSTITUTE · CERT. NO. ${CONFIG.iso.no}</text>`:""}
   <text x="400" y="178" text-anchor="middle" font-family="Poppins,sans-serif" font-size="36" font-weight="800" fill="#0b1a4f">Certificate of Completion</text>
   <text x="400" y="212" text-anchor="middle" font-family="Mulish,sans-serif" font-size="15" fill="#5a6488">This is to certify that</text>
   <text x="400" y="264" text-anchor="middle" font-family="Poppins,sans-serif" font-size="34" font-weight="700" fill="#1f4ae0">${esc(d.name)}</text>
@@ -704,7 +705,8 @@ async function certCanvas(c,o={}){
   await new Promise(res=>{const im=new Image();im.onload=()=>{x.drawImage(im,376,36,48,48);res()};im.onerror=res;im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(logoSVG(48).replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" '))});
   const P="Poppins, 'Segoe UI', sans-serif",M="Mulish, 'Segoe UI', sans-serif";
   T("ARIVU INSTITUTE OF AI & ANALYTICS",112,`800 13px ${P}`,"#0b1a4f",3);
-  T("In collaboration with SRM Infotech, Pondicherry",131,`700 11.5px ${M}`,"#c2410c");
+  T("In collaboration with SRM Infotech, Pondicherry",129,`700 11.5px ${M}`,"#c2410c");
+  if(CONFIG.iso)T("AN "+CONFIG.iso.std+" CERTIFIED INSTITUTE · CERT. NO. "+CONFIG.iso.no,144,`800 10px ${M}`,"#1f4ae0",.6);
   T("Certificate of Completion",178,`800 36px ${P}`,"#0b1a4f");
   T("This is to certify that",212,`400 15px ${M}`,"#5a6488");
   let ns=34;x.font=`700 ${ns}px ${P}`;while(x.measureText(d.name).width>560&&ns>20){ns--;x.font=`700 ${ns}px ${P}`}
@@ -797,7 +799,8 @@ function renderFooter(){
     (CONFIG.email?`<div class="fc">${I("mail")}<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></div>`:"")+
     (waLink()?`<div class="fc">${I("whatsapp")}<a href="${waLink()}" target="_blank" rel="noopener">Chat on WhatsApp</a></div>`:"")+
     `<div class="fc">${I("star")}<span><a href="${CONFIG.maps}" target="_blank" rel="noopener">Find us on Google</a>${CONFIG.gbpReview?` · <a href="${CONFIG.gbpReview}" target="_blank" rel="noopener">Write a Google review</a>`:""}</span></div>`+
-    (CONFIG.udyam?`<div class="fc">${I("shield")}<span><b>MSME (Udyam) registered</b>${esc(CONFIG.udyam)}</span></div>`:"");
+    (CONFIG.udyam?`<div class="fc">${I("shield")}<span><b>MSME (Udyam) registered</b>${esc(CONFIG.udyam)}</span></div>`:"")+
+    (CONFIG.iso?`<div class="fc">${I("award")}<span><b>${esc(CONFIG.iso.std)} certified</b>Cert. No. ${esc(CONFIG.iso.no)} · <a href="#" data-iso="1">View certificate</a></span></div>`:"");
 
   // Keep all footer links accessible, with native disclosure controls on phones.
   const narrow=matchMedia("(max-width:640px)");
@@ -1419,6 +1422,7 @@ function pageHome(){
     <div class="wrap academy-grid">
       <div class="academy-copy">
         <div class="academy-location">Pondicherry &amp; Villupuram</div>
+        ${isoChip()}
         <h1 id="academy-title">Build a career in <span>AI &amp; Data Science</span></h1>
         <p>Learn in English or Tamil, online or in class. Build real projects with industry mentors and get support for your first interview.</p>
         <div class="academy-actions">
@@ -1518,6 +1522,7 @@ function pageAbout(){
       <div class="wc"><div class="ic">${I("briefcase")}</div><h3>Stay till you're hired</h3><p>Placement support doesn't end with the last class.</p></div>
     </div>
   </div></section>
+  ${isoSection()}
   <section class="block" style="padding-top:0"><div class="wrap">${FIRST}</div></section>
   <section class="block soft"><div class="wrap">
     <div class="sechead reveal"><div><span class="eyebrow">Real-world projects</span><h2>Projects you'll build with us</h2></div></div>
@@ -1530,6 +1535,7 @@ function pageContact(){
   if(CONFIG.email)cards.push(["mail","Email",`<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`]);
   cards.push(["star","Google",`<a href="${CONFIG.maps}" target="_blank" rel="noopener">See us on Google Maps</a>${CONFIG.gbpReview?`<br><a href="${CONFIG.gbpReview}" target="_blank" rel="noopener">Write a Google review</a>`:""}`]);
   if(CONFIG.udyam)cards.push(["shield","MSME registered",`Udyam Registration No. <b>${esc(CONFIG.udyam)}</b>, Government of India MSME portal`]);
+  if(CONFIG.iso)cards.push(["award",CONFIG.iso.std+" certified",`Quality Management System, Cert. No. <b>${esc(CONFIG.iso.no)}</b><br><a href="#" data-iso="1">View our ISO certificate</a>`]);
   if(waLink())cards.push(["whatsapp","WhatsApp",`<a href="${waLink()}" target="_blank" rel="noopener">Chat with a counsellor</a>`]);
   return phead("Contact","Let's plan your next step","Tell us what you want to learn. A counsellor will reply within one working day with batch timings and a free demo slot.")+
   `<section class="block soft" style="padding-top:56px"><div class="wrap contact">
@@ -1583,7 +1589,7 @@ function pageCourse(){
       <section class="csec" id="sec-cert">
         <span class="eyebrow">Certificate</span><h2 class="ch2">Earn your Arivu certificate</h2>
         <div class="certwrap"><div><button class="certimg" data-pa="sampleCert" data-id="${c.id}" aria-label="Open the sample certificate"><img data-cert="${c.id}" alt="Sample Arivu certificate for ${esc(c.title)}, in collaboration with SRM Infotech" width="2000" height="1414"></button><div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn btn-flame btn-sm" data-pa="sampleCert" data-id="${c.id}">${I("download")} View &amp; download sample</button><button class="btn btn-line btn-sm" data-go="verify">${I("shield")} Verify a certificate</button></div><p class="certnote">Sample certificate. Your name, certificate number and issue date are added when the institute issues yours.</p></div>
-          <ul class="incl"><li>In collaboration with SRM Infotech, Pondicherry</li><li>Unique certificate number employers can verify online</li><li>Download it as a PDF from your student portal</li><li>${lang?"Level-wise progress report":"Internship certificate"} as well</li><li>Awarded after assessments and the ${lang?"final test":"capstone"}, with 75% attendance</li></ul></div>
+          <ul class="incl"><li>In collaboration with SRM Infotech, Pondicherry</li>${CONFIG.iso?`<li>Issued by an ${CONFIG.iso.std} certified institute</li>`:""}<li>Unique certificate number employers can verify online</li><li>Download it as a PDF from your student portal</li><li>${lang?"Level-wise progress report":"Internship certificate"} as well</li><li>Awarded after assessments and the ${lang?"final test":"capstone"}, with 75% attendance</li></ul></div>
       </section>
       <section class="csec" id="sec-bat">
         <span class="eyebrow">Batches</span><h2 class="ch2">Upcoming batches</h2>
@@ -1640,7 +1646,7 @@ function brochure(c){
     <h4>${lang?"Skills practised":"Tools and technologies"}</h4><p>${c.tools.map(esc).join(" · ")}</p>
     <h4>Upcoming batches</h4><ul>${bs.map(b=>`<li>${fmtD(b.t,{weekday:"long",day:"numeric",month:"long",year:"numeric"})} · ${b.kind} batch · ${sched(c,b.kind)}</li>`).join("")}</ul>
     <h4>Every program includes</h4><p>${FEATURES.map(f=>f[1]).join(" · ")}</p>
-    <p class="bro-foot">Puducherry · Villupuram · Online${CONFIG.phone?" · "+esc(CONFIG.phone):""}${CONFIG.email?" · "+esc(CONFIG.email):""} · ${esc(site)}${CONFIG.udyam?" · MSME Udyam "+esc(CONFIG.udyam):""}</p>
+    <p class="bro-foot">Puducherry · Villupuram · Online${CONFIG.phone?" · "+esc(CONFIG.phone):""}${CONFIG.email?" · "+esc(CONFIG.email):""} · ${esc(site)}${CONFIG.udyam?" · MSME Udyam "+esc(CONFIG.udyam):""}${CONFIG.iso?" · "+CONFIG.iso.std+" certified":""}</p>
     ${LIVE?"":`<p class="notice noprint">On the live site a Download PDF button appears here. Downloads are turned off in this preview.</p>`}
     <div class="row noprint">${LIVE?`<button class="btn btn-flame" data-act="print">${I("download")} Download PDF</button>`:""}${waLink()?`<a class="btn btn-line" href="${waLink("Hi Arivu, please share the "+c.title+" brochure and batch details.")}" target="_blank" rel="noopener">${I("whatsapp")} WhatsApp us</a>`:""}<button class="btn btn-navy" data-close-btn>Close</button></div>
   </div></div>`;
@@ -1664,7 +1670,7 @@ function pauseSvg(){if(REDUCED)$$("svg").forEach(s=>s.pauseAnimations&&s.pauseAn
 let cdTimer=null;
 function countdown(){
   const OPEN=Date.UTC(2026,11,14)-5.5*36e5,p=n=>String(n).padStart(2,"0"),cd=$("#cd");if(!cd||Date.now()>OPEN)return;
-  const tick=()=>{let s=Math.floor((OPEN-Date.now())/1000);if(s<=0){$("#gobar").innerHTML="<b>Now open</b> · Our Villupuram branch is open on East Pondy Road";clearInterval(cdTimer);return}
+  const tick=()=>{let s=Math.floor((OPEN-Date.now())/1000);if(s<=0){$("#gobar").innerHTML="<b>Now open</b> · Our Villupuram branch is open on East Pondy Road"+(CONFIG.iso?" · <b>"+CONFIG.iso.std+" certified institute</b>":"");clearInterval(cdTimer);return}
     const d=Math.floor(s/86400);s%=86400;cd.textContent=`${d}d ${p(Math.floor(s/3600))}h ${p(Math.floor(s%3600/60))}m ${p(s%60)}s`};
   clearInterval(cdTimer);tick();cdTimer=setInterval(tick,1000);
 }
@@ -1874,6 +1880,9 @@ certCanvas=async function(c,o={}){
   x.strokeStyle="#081a4a";x.lineWidth=1.3;[cx-290,cx+290].forEach(px=>{x.beginPath();x.moveTo(px-150,930);x.lineTo(px+150,930);x.stroke()});
   T(d.sign,cx-290,962,`700 22px ${P}`,"#081a4a");T(d.signRole,cx-290,990,`500 17px ${M}`,"#4b587a");
   T("Director",cx+290,962,`700 22px ${P}`,"#081a4a");T("Arivu Institute of AI & Analytics",cx+290,990,`500 17px ${M}`,"#4b587a");
+  if(CONFIG.iso){T("AN "+CONFIG.iso.std+" CERTIFIED INSTITUTE  ·  CERT. NO. "+CONFIG.iso.no,cx,852,`800 15px ${P}`,"#0c8f8a",1.6);
+    x.save();x.translate(cx,950);x.fillStyle=gold(-46,-46,46,46);x.beginPath();x.arc(0,0,46,0,7);x.fill();x.strokeStyle="rgba(90,58,6,.6)";x.lineWidth=1.4;x.setLineDash([3,4]);x.beginPath();x.arc(0,0,38,0,7);x.stroke();x.setLineDash([]);
+    T("ISO",0,-2,`900 22px ${P}`,"#5a3a06",1.5);T("9001:2015",0,20,`800 12.5px ${P}`,"#5a3a06",.5);x.restore()}
   T(d.foot,cx,1066,`500 15px 'JetBrains Mono', ui-monospace, monospace`,"#7b88a8");
   if(d.sample){x.save();x.translate(cx,600);x.rotate(-.3);x.globalAlpha=.06;T("SAMPLE",0,0,`800 230px ${P}`,"#0b2f7a",10);x.restore()}
   return cv;
@@ -1948,7 +1957,7 @@ pageCourse=function(){
     ${lang?"":`<p class="certlede">A separate certificate for every course you complete in this program, plus the <b>${esc(c.title)}</b> certificate when you finish. Each one has its own number that anyone can verify at www.arivu.online.</p>`}
     <div class="certwrap"><div><button class="certimg" data-pa="sampleCert" data-id="${c.id}" aria-label="Open the sample certificate">${certSVG(c,{})}</button>
       <div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn btn-flame btn-sm" data-pa="sampleCert" data-id="${c.id}">${I("download")} View &amp; download sample</button><button class="btn btn-line btn-sm" data-go="verify">${I("shield")} Verify a certificate</button></div></div>
-      <ul class="incl"><li>In collaboration with SRM Infotech, Pondicherry</li>${CONFIG.udyam?`<li>Issued by an MSME (Udyam) registered institute: ${CONFIG.udyam}</li>`:""}<li>Unique certificate number employers can verify online</li><li>Download every certificate as a PDF from your student portal</li><li>${lang?"Level-wise progress report":"Internship certificate"} as well</li><li>Awarded after assessments and the ${lang?"final test":"capstone"}, with 75% attendance</li></ul></div>
+      <ul class="incl"><li>In collaboration with SRM Infotech, Pondicherry</li>${CONFIG.iso?`<li>Issued by an ${CONFIG.iso.std} certified institute (Cert. No. ${CONFIG.iso.no})</li>`:""}${CONFIG.udyam?`<li>Issued by an MSME (Udyam) registered institute: ${CONFIG.udyam}</li>`:""}<li>Unique certificate number employers can verify online</li><li>Download every certificate as a PDF from your student portal</li><li>${lang?"Level-wise progress report":"Internship certificate"} as well</li><li>Awarded after assessments and the ${lang?"final test":"capstone"}, with 75% attendance</li></ul></div>
     ${lang?"":`<h3 class="mch">${I("award")} Course certificates in this program</h3><div class="mcerts">${c.modules.map((m,i)=>`<button class="mcert" data-pa="sampleCert" data-id="${c.id}" data-mod="${i}" style="--i:${i}"><span class="mc-n">${String(i+1).padStart(2,"0")}</span><span class="mc-t"><small>Certificate of completion</small><b>${esc(m[0])}</b><em>${m[1]} hours · tap to preview</em></span><span class="mc-seal" aria-hidden="true">${I("award")}</span></button>`).join("")}<div class="mcert master"><span class="mc-n">★</span><span class="mc-t"><small>Program certificate</small><b>${esc(c.title)}</b><em>On completing all ${c.modules.length} courses</em></span></div></div>`}`)}
   ${P("bat",`<span class="eyebrow">Batches</span><h2 class="ch2">Pick your batch</h2><p>Projected dates follow our regular schedule. Confirm times and availability with admissions.</p>
     <div class="tickets">${bs.map(b=>{const dt=new Date(b.t);return`<div class="ticket"><div class="tk-date"><small>${fmtD(b.t,{weekday:"long"})}</small><b>${dt.getUTCDate()}</b><span>${fmtD(b.t,{month:"short",year:"numeric"})}</span></div>
@@ -2576,7 +2585,7 @@ const PROGS=[["Python for Data Science & AI","30 h","Python, NumPy, pandas, visu
  ["Foreign languages: French, German, Hindi*","40 h","Beginner speaking, reading and writing","All years",1]];
 function pageColleges(){return`<section class="pg-h"><div class="wrap"><span class="eyebrow">For colleges &amp; schools</span>
   <h1>Make your students industry-ready in <em>AI &amp; Data Science</em>, with communication skills</h1>
-  <p>On-campus certification courses, faculty development, workshops, industry projects, Spoken English and IELTS, and placement support in India &amp; UAE. Delivered by working data scientists from Villupuram, with Maarifa Coaching Centre for languages.</p>
+  <p>On-campus certification courses, faculty development, workshops, industry projects, Spoken English and IELTS, and placement support in India &amp; UAE. Delivered by working data scientists from Villupuram, with Maarifa Coaching Centre for languages. An ISO 9001:2015 certified institute.</p>
   <div class="tc-btns"><a class="btn btn-flame" href="/docs/Arivu_Partnership_Proposal_Colleges.pdf" target="_blank" rel="noopener">${I("download")} College proposal (PDF)</a><a class="btn btn-line" href="/docs/Arivu_Partnership_Proposal_Schools.pdf" target="_blank" rel="noopener">${I("download")} School proposal (PDF)</a><button class="btn btn-line" data-jump2="cf2">${I("calendar")} Request a meeting</button></div></div></section>
   ${sec(head2("Partnership options","Seven ways to work with us, from one workshop to a Centre of Excellence")+`<div class="opt7">${OPTS.map(([t,d,f],i)=>`<div><span class="n">${i+1}</span><h3>${t.replace(/&/g,"&amp;")}</h3><p>${d.replace(/&/g,"&amp;")}</p><span class="t">${f.replace(/&/g,"&amp;")}</span></div>`).join("")}</div>`,1)}
   ${sec(head2("Curriculum","Suggested on-campus programs")+`<div style="overflow-x:auto"><table class="ptab"><tr><th>Program</th><th>Hours</th><th>Key topics</th><th>Best for</th></tr>${PROGS.map(([a,b,c,d,l])=>`<tr class="${l?"lg":""}"><td><b>${a.replace(/&/g,"&amp;")}</b></td><td>${b}</td><td>${c.replace(/&/g,"&amp;")}</td><td>${d.replace(/&/g,"&amp;")}</td></tr>`).join("")}</table></div><p class="srcs">*Delivered with our partner Maarifa Coaching Centre. Hours and content can be adjusted to your academic calendar.</p>`)}
@@ -2670,7 +2679,7 @@ const TAD={"Compare courses":"படிப்புகளை ஒப்பிட�
  "Learn live":"நேரடியாகக் கற்றுக்கொள்ளுங்கள்","Build real projects":"உண்மையான ப்ராஜெக்ட்கள்","Get interview-ready":"நேர்காணலுக்குத் தயாராகுங்கள்","Get placed":"வேலையில் சேருங்கள்","Frequently asked questions":"அடிக்கடி கேட்கப்படும் கேள்விகள்","Projects you'll build with us":"நீங்கள் உருவாக்கும் ப்ராஜெக்ட்கள்",
  "Which course is right for you?":"உங்களுக்கு எந்த படிப்பு சரி?","Take the 1-minute quiz":"1 நிமிட வினாடி வினா","Find my course in 1 minute":"1 நிமிடத்தில் என் படிப்பைக் கண்டறி","Careers in the UAE":"UAE-யில் வேலைகள்","Language courses":"மொழிப் படிப்புகள்",
  "Share your experience on Google":"உங்கள் அனுபவத்தை Google-ல் பகிருங்கள்","Write a review":"மதிப்புரை எழுது","Guides for students and parents":"மாணவர்கள் & பெற்றோருக்கான வழிகாட்டிகள்","All guides":"அனைத்து வழிகாட்டிகள்",
- "Our Villupuram branch is":"எங்கள் விழுப்புரம் கிளை","now open":"இப்போது திறக்கப்பட்டுள்ளது","Now open":"இப்போது திறப்பு","live hrs":"நேரலை மணி","labs":"லேப்கள்","units":"பகுதிகள்","certificate":"சான்றிதழ்","certificates":"சான்றிதழ்கள்","Syllabus":"பாடத்திட்டம்","Explore":"பார்க்க","Next batch":"அடுத்த பேட்ச்",
+ "ISO 9001:2015 Certified":"ISO 9001:2015 சான்றிதழ் பெற்றது","Quality Management System":"தர மேலாண்மை அமைப்பு", "Our Villupuram branch is":"எங்கள் விழுப்புரம் கிளை","now open":"இப்போது திறக்கப்பட்டுள்ளது","Now open":"இப்போது திறப்பு","live hrs":"நேரலை மணி","labs":"லேப்கள்","units":"பகுதிகள்","certificate":"சான்றிதழ்","certificates":"சான்றிதழ்கள்","Syllabus":"பாடத்திட்டம்","Explore":"பார்க்க","Next batch":"அடுத்த பேட்ச்",
  "Tech skills":"தொழில்நுட்பத் திறன்கள்","Communication":"தொடர்புத் திறன்","Pay in easy monthly instalments":"எளிய மாதத் தவணையில் செலுத்துங்கள்","Book my free demo":"என் இலவச டெமோவை பதிவு செய்","Demo date":"டெமோ தேதி","Preferred time":"விருப்பமான நேரம்","Interested in":"விருப்பப் படிப்பு","Name":"பெயர்","WhatsApp number":"WhatsApp எண்","Email":"மின்னஞ்சல்","Preferred batch":"விருப்ப பேட்ச்","Chat on WhatsApp":"WhatsApp-ல் பேசுங்கள்"};
 const TAP=[[/^AI skills \+ English that get you hired, in India & UAE$/,"AI திறன் + ஆங்கிலம்: இந்தியா & UAE-யில் வேலை பெறுங்கள்"],
  [/^AI skills \+ English that gets you hired, in India & UAE$/,"AI திறன் + ஆங்கிலம்: இந்தியா & UAE-யில் வேலை பெறுங்கள்"],
@@ -2810,3 +2819,23 @@ Object.assign(state,readHash());
 try{renderFooter()}catch(e){}
 render();renderFab();restoreSession();
 })();
+
+/* ===== ISO 9001:2015 certification ===== */
+function isoChip(){return CONFIG.iso?`<button class="iso-chip" data-iso="1" aria-label="View our ${esc(CONFIG.iso.std)} certificate"><span class="iso-seal" aria-hidden="true">ISO</span><span><b>${esc(CONFIG.iso.std)} Certified</b><small>Quality Management System</small></span></button>`:""}
+function isoSection(){if(!CONFIG.iso)return"";const z=CONFIG.iso;return`<section class="block soft"><div class="wrap iso-band">
+  <button class="iso-thumb" data-iso="1" aria-label="Open the ISO certificate"><img src="${z.img}" alt="${esc(z.std)} certificate of registration for Arivu Institute of AI &amp; Analytics" loading="lazy" width="1271" height="1798"></button>
+  <div><span class="eyebrow">Quality you can trust</span><h2>An ${esc(z.std)} certified institute</h2>
+  <p>Our Quality Management System has been assessed and registered to ${esc(z.std)} for the design, development and delivery of professional training and certification programs in AI, Data Science, Data Analytics, Cloud Computing, Digital Marketing and Spoken English, in classroom and online modes, including internships, project-based learning, assessment and placement assistance.</p>
+  <ul class="incl"><li>Certificate No. <b>${esc(z.no)}</b></li><li>Issued by ${esc(z.body)}</li><li>Registered on ${esc(z.issued)} · valid until ${esc(z.valid)}, with yearly surveillance audits</li></ul>
+  <button class="btn btn-flame" data-iso="1">${I("award")} View certificate</button></div></div></section>`}
+function openISO(){const z=CONFIG.iso;modal(z.std+" certificate",`<img src="${z.img}" alt="${esc(z.std)} certificate of registration" style="width:100%;height:auto;border-radius:12px;border:1px solid #dfe4f2"><p style="margin:12px 0 0;color:#5a6488;font-size:14px">Certificate No. ${esc(z.no)} · ${esc(z.body)} · Registered ${esc(z.issued)} · Valid until ${esc(z.valid)}</p>`)}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-iso]");if(b&&CONFIG.iso){e.preventDefault();e.stopPropagation();openISO()}},true);
+(function(){const st=document.createElement("style");st.textContent=`
+.iso-chip{display:inline-flex;align-items:center;gap:10px;margin:2px 0 14px;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid rgba(255,211,107,.55);background:rgba(255,183,3,.1);color:inherit;font:inherit;cursor:pointer;text-align:left}
+.iso-chip:hover{background:rgba(255,183,3,.2)}
+.iso-seal{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffc53d 50%,#c98700);color:#3a2400;font:900 11px/1 Poppins,sans-serif;letter-spacing:.04em;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.iso-chip b{display:block;font-size:14px;line-height:1.15}.iso-chip small{display:block;font-size:11.5px;opacity:.8}
+.iso-band{display:grid;grid-template-columns:260px 1fr;gap:36px;align-items:center}
+.iso-thumb{padding:0;border:0;background:none;cursor:zoom-in;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.25);transform:rotate(-2deg)}
+.iso-thumb img{display:block;width:100%;height:auto}
+@media(max-width:760px){.iso-band{grid-template-columns:1fr}.iso-thumb{max-width:240px;margin:auto}}`;document.head.appendChild(st)})();

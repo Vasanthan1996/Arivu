@@ -5,7 +5,7 @@
   "alternateName": "Arivu",
   "url": "https://www.arivu.online/",
   "logo": "https://www.arivu.online/favicon.svg",
-  "description": "Pondicherry & Villupuram's first institute to introduce MLOps, Full-Stack AI and Supply Chain Analytics. 23 live programs (5 weeks to 8 months) in AI, Data Science, Data Analytics, Power BI, Data Engineering, AWS, Digital Marketing, Spoken English, IELTS and foreign languages, with real-world projects, internship and 100% placement support.",
+  "description": "ISO 9001:2015 certified institute. Pondicherry & Villupuram's first institute to introduce MLOps, Full-Stack AI and Supply Chain Analytics. 23 live programs (5 weeks to 8 months) in AI, Data Science, Data Analytics, Power BI, Data Engineering, AWS, Digital Marketing, Spoken English, IELTS and foreign languages, with real-world projects, internship and 100% placement support.",
   "telephone": "+91-8300094669",
   "areaServed": [
     "Puducherry",
@@ -37,5 +37,17 @@
   },
   "sameAs": [
     "https://maps.app.goo.gl/sFYHtd7EHkZyHQGB7"
-  ]
+  ],
+  "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "name": "ISO 9001:2015 Quality Management System certification",
+    "credentialCategory": "certification",
+    "identifier": "EU/QMS/02368",
+    "recognizedBy": {
+      "@type": "Organization",
+      "name": "EU Certification Limited"
+    },
+    "validFrom": "2026-12-28",
+    "validUntil": "2029-12-27"
+  }
 }

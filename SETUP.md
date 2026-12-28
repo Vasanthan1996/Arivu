@@ -167,3 +167,10 @@ See `GOOGLE_BUSINESS_PROFILE.txt` for the steps and text to paste. Once your pro
 - Tamil switch (தமிழ்) in the menu translates the main headings, buttons and course summaries; the choice is remembered.
 - **To add opening-day photos or student reviews:** open `assets/public-data.js` and use `photos` and `reviews`, upload the photos to `img/` and fill in the arrays. Both sections stay hidden while empty.
 - To show a direct "write a review" link, set `CONFIG.gbpReview` to your Google review link.
+
+## 11. ISO 9001:2015 certification (28 Dec 2026)
+
+- Certificate No. EU/QMS/02368, issued by EU Certification Limited. Registered 28-12-2026; surveillance audits by 27-12-2027 and 27-12-2028; recertification 27-12-2029.
+- Settings live in `CONFIG.iso` at the top of `assets/app.js`. The certificate image is `img/iso-9001-certificate.jpg`.
+- Shown on: top bar, home hero badge (opens the certificate), About page section, Contact card, footer, course certificate lists, brochures and every student certificate (line + ISO seal). Structured data: `hasCredential` in `scripts/institute.json`.
+- When the certificate is renewed, update `CONFIG.iso`, replace the image and run `node scripts/build.cjs`.
